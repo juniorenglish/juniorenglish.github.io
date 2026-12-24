@@ -1,0 +1,22 @@
+{
+  "name": "JUNIOR ENGLISH",
+  "short_name": "JUNIOR ENGLISH",
+  "description": "Résumés de cours sur la formation des temps en anglais avec lecture à voix haute (FR/EN). Gratuit, rapide et hors-ligne.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
