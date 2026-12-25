@@ -1,976 +1,231 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JUNIOR ENGLISH — Résumés des temps en anglais & lecture audio</title>
-  <meta name="description" content="JUNIOR ENGLISH est une application éducative gratuite, rapide et sans publicité pour maîtriser la formation des temps en anglais (FR/EN) avec lecture à voix haute, même hors-ligne." />
-  <meta name="keywords" content="JUNIOR ENGLISH, temps en anglais, grammaire anglaise, present simple, past simple, present perfect, lecture vocale anglais, SAVY Kokou Emmanuel Junior" />
-  <meta name="author" content="SAVY Kokou Emmanuel Junior" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <link rel="canonical" href="https://juniorenglish.github.io/" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
-
-  <!-- Open Graph / Partage WhatsApp & réseaux -->
-  <meta property="og:title" content="JUNIOR ENGLISH — Formation des temps en anglais & audio" />
-  <meta property="og:description" content="Résumés clairs sur les temps en anglais (FR/EN) avec lecture à voix haute intégrée. Gratuit et hors-ligne." />
-  <meta property="og:url" content="https://juniorenglish.github.io/" />
-  <meta property="og:type" content="website" />
-
-  <!-- SEO structuré Google (Schema.org) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "JUNIOR ENGLISH",
-    "url": "https://juniorenglish.github.io/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "XOF"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "SAVY Kokou Emmanuel Junior",
-      "email": "schoolconnect852005@gmail.com"
-    }
-  }
-  </script>
-
-  <!-- Statistiques anonymes GoatCounter -->
-  <script data-goatcounter="https://juniorenglish.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
-
-  <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --primary-soft: #eff6ff;
-      --accent: #f59e0b;
-      --bg: #f4f6fb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.25);
-    }
-
-    .header-inner {
-      max-width: 520px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-    }
-
-    .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      object-fit: cover;
-      background: #fff;
-    }
-
-    .btn-about {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
-
-    .lang-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #e5e7eb;
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 12px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 9px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #4b5563;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .levels {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .levels::-webkit-scrollbar {
-      display: none;
-    }
-
-    .level-chip {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: #374151;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .level-chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .lesson-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
-    }
-
-    .lesson-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .lesson-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .level-badge {
-      flex-shrink: 0;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .formula-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-    }
-
-    .formula-label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-
-    .formula-text {
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .row-item {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      margin-bottom: 7px;
-      color: #374151;
-    }
-
-    .row-item strong {
-      color: #111827;
-    }
-
-    .en-ex {
-      color: #1e3a8a;
-      font-weight: 600;
-    }
-
-    .fr-tr {
-      color: #6b7280;
-      font-style: italic;
-    }
-
-    .audio-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .btn-listen {
-      flex: 1;
-      background: #fff;
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-listen.playing {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-toggle {
-      background: #f3f4f6;
-      border: 1px solid var(--border);
-      color: #374151;
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .install-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 10px 16px;
-      z-index: 50;
-      text-align: center;
-    }
-
-    .btn-install {
-      max-width: 488px;
-      width: 100%;
-      background: #1e3a8a;
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .credit-mini {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 100;
-      text-align: center;
-      max-width: 90%;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-
-    /* Modale À propos */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 400px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-header {
-      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
-      color: #fff;
-      text-align: center;
-      padding: 20px 16px 16px;
-      border-radius: 20px 20px 0 0;
-    }
-
-    .modal-header h2 {
-      margin: 6px 0 4px;
-      font-size: 1.3rem;
-      letter-spacing: 0.5px;
-    }
-
-    .modal-header p {
-      margin: 0;
-      font-size: 0.86rem;
-      opacity: 0.92;
-    }
-
-    .modal-body {
-      padding: 16px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: #374151;
-    }
-
-    .creator-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      margin: 12px 0;
-    }
-
-    .creator-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .creator-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #111827;
-      margin: 4px 0 2px;
-    }
-
-    .creator-role {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #4b5563;
-      margin-bottom: 6px;
-    }
-
-    .creator-bio {
-      font-size: 0.82rem;
-      font-style: italic;
-      color: #374151;
-      margin-bottom: 10px;
-    }
-
-    .badge-orig {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .privacy-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.79rem;
-      margin-bottom: 12px;
-    }
-
-    .info-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      text-decoration: none;
-      color: #111827;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .info-link span.val {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .modal-footer-text {
-      text-align: center;
-      font-size: 0.74rem;
-      color: #6b7280;
-      margin: 12px 0;
-      line-height: 1.4;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUNIOR ENGLISH — Résumés des temps en anglais & lecture audio</title>
+<meta name="description" content="JUNIOR ENGLISH est une application éducative gratuite, rapide et sans publicité pour maîtriser la formation des temps en anglais (FR/EN) avec lecture à voix haute, même hors-ligne.">
+<meta name="keywords" content="JUNIOR ENGLISH, temps en anglais, grammaire anglaise, if clauses, voix passive, lecture vocale anglais, SAVY Kokou Emmanuel Junior">
+<meta name="author" content="SAVY Kokou Emmanuel Junior">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://juniorenglish.github.io/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta property="og:title" content="JUNIOR ENGLISH — Formation des temps en anglais & audio">
+<meta property="og:description" content="Résumés clairs sur les temps en anglais (FR/EN) avec lecture à voix haute intégrée. Gratuit et hors-ligne.">
+<meta property="og:url" content="https://juniorenglish.github.io/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JUNIOR ENGLISH","url":"https://juniorenglish.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"author":{"@type":"Person","name":"SAVY Kokou Emmanuel Junior","email":"schoolconnect852005@gmail.com"}}</script>
+<script data-goatcounter="https://juniorenglish.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--primary:#1d4ed8;--border:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f6fb;color:#111827;line-height:1.45}
+header{position:sticky;top:0;background:#1e3a8a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+main{max-width:520px;margin:auto;padding:14px 16px}
+button{font:inherit;cursor:pointer}
+.bar{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
+.bar button,header button,.btn-listen{border:1px solid var(--primary);background:#fff;color:var(--primary);border-radius:10px;padding:8px 12px;white-space:nowrap;font-weight:600}
+.bar button.active,.btn-listen.playing{background:var(--primary);color:#fff}
+.lesson-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.lesson-card h2{font-size:1.1rem;margin:0 0 8px}
+.formula{border-left:4px solid var(--primary);background:#eff6ff;padding:10px;font-weight:700}
+.btn-listen{width:100%}
+dialog{border:0;border-radius:16px;max-width:400px;width:92%}
+footer{text-align:center;padding:16px;font-size:.8rem;color:#6b7280}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <img src="icon-192.png" alt="Logo JUNIOR ENGLISH" onerror="this.style.display='none'" />
-        <span>JUNIOR ENGLISH 🇬🇧</span>
-      </div>
-      <button class="btn-about" id="openAbout">À propos</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btnFr" data-lang="fr">🇫🇷 Français</button>
-      <button class="lang-btn" id="btnEn" data-lang="en">🇬🇧 English</button>
-    </div>
-
-    <div class="levels" id="levelsBar">
-      <button class="level-chip active" data-level="all">Tous</button>
-      <button class="level-chip" data-level="beginner">Débutant (Collège)</button>
-      <button class="level-chip" data-level="intermediate">Intermédiaire (Lycée)</button>
-      <button class="level-chip" data-level="advanced">Avancé (Supérieur)</button>
-    </div>
-
-    <div id="lessonsList"></div>
-  </main>
-
-  <div class="install-bar">
-    <button class="btn-install" id="installBtn">📲 Installer JUNIOR ENGLISH</button>
-    <div class="credit-mini" id="creditMini">Application gratuite sans publicité • Par SAVY Kokou Emmanuel Junior</div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <!-- Modale À propos -->
-  <div class="modal-backdrop" id="aboutModal">
-    <div class="modal">
-      <div class="modal-header">
-        <div style="font-size: 2rem;">🇬🇧</div>
-        <h2>JUNIOR ENGLISH</h2>
-        <p id="aboutSub">Formation des temps en anglais & lecture audio</p>
-      </div>
-      <div class="modal-body">
-        <p style="margin-top: 0;" id="aboutDesc">
-          <strong>JUNIOR ENGLISH</strong> est une application éducative gratuite qui réunit des résumés clairs sur la formation des temps en anglais (FR/EN) avec lecture à voix haute intégrée — même sans internet.
-        </p>
-
-        <div class="creator-card">
-          <div class="creator-label" id="creatorLabel">Créateur de l'application</div>
-          <div class="creator-name">SAVY Kokou Emmanuel Junior</div>
-          <div class="creator-role" id="creatorRole">Développeur & créateur d'applications éducatives</div>
-          <div class="creator-bio">
-            Créateur d'applications éducatives et passionné de la langue anglaise, je mets la technologie au service de la réussite scolaire.
-          </div>
-          <div class="badge-orig">✅ Application originale</div>
-        </div>
-
-        <div class="privacy-box" id="privacyBox">
-          🔒 <strong>Confidentialité :</strong> aucune inscription, aucun compte obligatoire. Seules des statistiques anonymes de visite sont mesurées via GoatCounter.
-        </div>
-
-        <a class="info-link" href="https://juniorenglish.github.io/" target="_blank" rel="noopener">
-          <span>🌐 Site officiel</span>
-          <span class="val">juniorenglish.github.io</span>
-        </a>
-        <a class="info-link" href="https://wa.me/2290197262464" target="_blank" rel="noopener">
-          <span>💬 WhatsApp</span>
-          <span class="val">+229 01 97 26 24 64</span>
-        </a>
-        <a class="info-link" href="mailto:schoolconnect852005@gmail.com">
-          <span>✉️ Email</span>
-          <span class="val">schoolconnect852005@gmail.com</span>
-        </a>
-
-        <div class="modal-footer-text">
-          JUNIOR ENGLISH • Version 1.0 • 100% gratuite<br />
-          © 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité
-        </div>
-
-        <button class="btn-primary" id="closeAbout">Fermer</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const LESSONS = [
-      {
-        id: 'present-simple',
-        level: 'beginner',
-        titleFr: 'Present Simple (Présent Simple)',
-        titleEn: 'Present Simple',
-        formula: 'S + V (+s/es à la 3e pers. du singulier)',
-        formulaEn: 'S + V (+s/es for he/she/it)',
-        aff: 'I speak English. / She speaks English.',
-        affTr: 'Je parle anglais. / Elle parle anglais.',
-        neg: 'He does not (doesn’t) play football.',
-        negTr: 'Il ne joue pas au football.',
-        q: 'Do you understand this lesson?',
-        qTr: 'Comprends-tu cette leçon ?',
-        signals: 'always, usually, often, sometimes, never, every day',
-        ruleFr: 'Utilisé pour les vérités générales, les habitudes et les routines.',
-        ruleEn: 'Used for general truths, habits, and daily routines.',
-        audio: 'Present Simple. I speak English. She speaks English. He does not play football. Do you understand this lesson?'
-      },
-      {
-        id: 'present-continuous',
-        level: 'beginner',
-        titleFr: 'Present Continuous (Présent Continu)',
-        titleEn: 'Present Continuous',
-        formula: 'S + am/is/are + V-ing',
-        formulaEn: 'S + am/is/are + V-ing',
-        aff: 'She is reading a book right now.',
-        affTr: 'Elle est en train de lire un livre maintenant.',
-        neg: 'They are not (aren’t) sleeping.',
-        negTr: 'Ils ne dorment pas.',
-        q: 'Are you studying English?',
-        qTr: 'Es-tu en train d’étudier l’anglais ?',
-        signals: 'now, right now, at the moment, look!, listen!',
-        ruleFr: 'Utilisé pour une action en train de se dérouler au moment où l’on parle.',
-        ruleEn: 'Used for actions happening right now at the moment of speaking.',
-        audio: 'Present Continuous. She is reading a book right now. They are not sleeping. Are you studying English?'
-      },
-      {
-        id: 'past-simple',
-        level: 'beginner',
-        titleFr: 'Past Simple (Prétérit)',
-        titleEn: 'Past Simple',
-        formula: 'S + V-ed (ou verbe irrégulier)',
-        formulaEn: 'S + V-ed (or irregular verb)',
-        aff: 'We visited Cotonou yesterday. / I went home.',
-        affTr: 'Nous avons visité Cotonou hier. / Je suis rentré.',
-        neg: 'She did not (didn’t) come to school.',
-        negTr: 'Elle n’est pas venue à l’école.',
-        q: 'Did you finish your homework?',
-        qTr: 'As-tu fini tes devoirs ?',
-        signals: 'yesterday, last week/year, ago, in 2020',
-        ruleFr: 'Utilisé pour une action terminée dans le passé, à un moment précis.',
-        ruleEn: 'Used for completed actions at a specific time in the past.',
-        audio: 'Past Simple. We visited Cotonou yesterday. I went home. She did not come to school. Did you finish your homework?'
-      },
-      {
-        id: 'future-will',
-        level: 'beginner',
-        titleFr: 'Future Simple (Futur avec Will)',
-        titleEn: 'Future Simple (Will)',
-        formula: 'S + will + base verbale',
-        formulaEn: 'S + will + base verb',
-        aff: 'I will succeed in my exam.',
-        affTr: 'Je réussirai mon examen.',
-        neg: 'They will not (won’t) be late.',
-        negTr: 'Ils ne seront pas en retard.',
-        q: 'Will you help me?',
-        qTr: 'Vas-tu m’aider ?',
-        signals: 'tomorrow, next week, soon, in the future, I think',
-        ruleFr: 'Utilisé pour les décisions spontanées, promesses et prédictions.',
-        ruleEn: 'Used for spontaneous decisions, promises, and predictions.',
-        audio: 'Future Simple. I will succeed in my exam. They will not be late. Will you help me?'
-      },
-      {
-        id: 'going-to',
-        level: 'beginner',
-        titleFr: 'Future (Be Going To)',
-        titleEn: 'Be Going To (Future)',
-        formula: 'S + am/is/are + going to + base verbale',
-        formulaEn: 'S + am/is/are + going to + base verb',
-        aff: 'I am going to revise tonight.',
-        affTr: 'Je vais réviser ce soir.',
-        neg: 'He is not going to quit.',
-        negTr: 'Il ne va pas abandonner.',
-        q: 'Are you going to travel?',
-        qTr: 'Vas-tu voyager ?',
-        signals: 'tonight, tomorrow, next month, look at those clouds',
-        ruleFr: 'Utilisé pour un projet déjà décidé ou une prédiction évidente.',
-        ruleEn: 'Used for planned intentions or predictions based on evidence.',
-        audio: 'Be going to. I am going to revise tonight. He is not going to quit. Are you going to travel?'
-      },
-      {
-        id: 'past-continuous',
-        level: 'intermediate',
-        titleFr: 'Past Continuous (Passé Continu)',
-        titleEn: 'Past Continuous',
-        formula: 'S + was/were + V-ing',
-        formulaEn: 'S + was/were + V-ing',
-        aff: 'I was sleeping when you called.',
-        affTr: 'Je dormais quand tu as appelé.',
-        neg: 'We were not watching TV.',
-        negTr: 'Nous ne regardions pas la télé.',
-        q: 'What were you doing at 8 pm?',
-        qTr: 'Que faisais-tu à 20h ?',
-        signals: 'while, when, at 8 pm yesterday, all day',
-        ruleFr: 'Action en cours dans le passé, souvent interrompue par une autre action.',
-        ruleEn: 'Ongoing action in the past, often interrupted by another action.',
-        audio: 'Past Continuous. I was sleeping when you called. We were not watching TV. What were you doing at 8 pm?'
-      },
-      {
-        id: 'present-perfect',
-        level: 'intermediate',
-        titleFr: 'Present Perfect',
-        titleEn: 'Present Perfect',
-        formula: 'S + have/has + participe passé',
-        formulaEn: 'S + have/has + past participle',
-        aff: 'She has lived here for five years.',
-        affTr: 'Elle vit ici depuis cinq ans.',
-        neg: 'I have not (haven’t) seen that movie.',
-        negTr: 'Je n’ai pas vu ce film.',
-        q: 'Have you ever visited Paris?',
-        qTr: 'As-tu déjà visité Paris ?',
-        signals: 'already, yet, just, ever, never, since, for',
-        ruleFr: 'Lien entre le passé et le présent (expérience, bilan, action qui continue).',
-        ruleEn: 'Connects past and present (experience, result, or continuing action).',
-        audio: 'Present Perfect. She has lived here for five years. I have not seen that movie. Have you ever visited Paris?'
-      },
-      {
-        id: 'past-perfect',
-        level: 'advanced',
-        titleFr: 'Past Perfect (Plus-que-parfait)',
-        titleEn: 'Past Perfect',
-        formula: 'S + had + participe passé',
-        formulaEn: 'S + had + past participle',
-        aff: 'When I arrived, the bus had already left.',
-        affTr: 'Quand je suis arrivé, le bus était déjà parti.',
-        neg: 'He had not studied before the test.',
-        negTr: 'Il n’avait pas étudié avant le contrôle.',
-        q: 'Had she finished before noon?',
-        qTr: 'Avait-elle fini avant midi ?',
-        signals: 'already, before, after, by the time',
-        ruleFr: 'Action terminée avant une autre action passée.',
-        ruleEn: 'An action completed before another action in the past.',
-        audio: 'Past Perfect. When I arrived, the bus had already left. He had not studied before the test. Had she finished before noon?'
-      },
-      {
-        id: 'present-perfect-continuous',
-        level: 'advanced',
-        titleFr: 'Present Perfect Continuous',
-        titleEn: 'Present Perfect Continuous',
-        formula: 'S + have/has + been + V-ing',
-        formulaEn: 'S + have/has + been + V-ing',
-        aff: 'I have been learning English for two hours.',
-        affTr: 'J’apprends l’anglais depuis deux heures.',
-        neg: 'She has not been working today.',
-        negTr: 'Elle n’a pas travaillé aujourd’hui.',
-        q: 'How long have you been waiting?',
-        qTr: 'Depuis combien de temps attends-tu ?',
-        signals: 'for, since, all morning, lately, how long',
-        ruleFr: 'Met l’accent sur la durée d’une action commencée dans le passé et qui continue.',
-        ruleEn: 'Emphasizes the duration of an action that started in the past and continues.',
-        audio: 'Present Perfect Continuous. I have been learning English for two hours. She has not been working today. How long have you been waiting?'
-      },
-      {
-        id: 'future-continuous',
-        level: 'advanced',
-        titleFr: 'Future Continuous (Futur Continu)',
-        titleEn: 'Future Continuous',
-        formula: 'S + will be + V-ing',
-        formulaEn: 'S + will be + V-ing',
-        aff: 'Tomorrow at 9 am, I will be writing my exam.',
-        affTr: 'Demain à 9h, je serai en train de composer.',
-        neg: 'He will not be working tonight.',
-        negTr: 'Il ne travaillera pas ce soir.',
-        q: 'Will you be waiting for me?',
-        qTr: 'Seras-tu en train de m’attendre ?',
-        signals: 'this time tomorrow, at 9 am tomorrow, next week',
-        ruleFr: 'Action qui sera en cours à un moment précis du futur.',
-        ruleEn: 'An action that will be in progress at a specific time in the future.',
-        audio: 'Future Continuous. Tomorrow at 9 am, I will be writing my exam. He will not be working tonight. Will you be waiting for me?'
-      }
-    ];
-
-    const UI = {
-      fr: {
-        about: 'À propos',
-        all: 'Tous',
-        beginner: 'Débutant (Collège)',
-        intermediate: 'Intermédiaire (Lycée)',
-        advanced: 'Avancé (Supérieur)',
-        formula: 'Formule / Construction',
-        aff: 'Affirmative',
-        neg: 'Négative',
-        q: 'Interrogative',
-        signals: 'Marqueurs temporels',
-        rule: 'Règle clé',
-        listen: '🔊 ÉCOUTER LE COURS',
-        stop: '⏹ ARRÊTER L’AUDIO',
-        install: '📲 Installer JUNIOR ENGLISH',
-        credit: 'Application gratuite sans publicité • Par SAVY Kokou Emmanuel Junior',
-        close: 'Fermer',
-        noSpeech: 'La lecture vocale n’est pas disponible sur ce navigateur.'
-      },
-      en: {
-        about: 'About',
-        all: 'All',
-        beginner: 'Beginner',
-        intermediate: 'Intermediate',
-        advanced: 'Advanced',
-        formula: 'Formula / Structure',
-        aff: 'Affirmative',
-        neg: 'Negative',
-        q: 'Interrogative',
-        signals: 'Signal Words',
-        rule: 'Key Rule',
-        listen: '🔊 LISTEN TO LESSON',
-        stop: '⏹ STOP AUDIO',
-        install: '📲 Install JUNIOR ENGLISH',
-        credit: 'Free ad-free app • By SAVY Kokou Emmanuel Junior',
-        close: 'Close',
-        noSpeech: 'Speech synthesis is not supported on this browser.'
-      }
+<header><span>JUNIOR ENGLISH 🇬🇧</span><button id="openAbout">À propos</button></header>
+<main>
+<div class="bar"><button data-lang="fr">🇫🇷 Français</button><button data-lang="en">🇬🇧 English</button></div>
+<div class="bar"><button data-level="all"></button><button data-level="beginner"></button><button data-level="intermediate"></button><button data-level="advanced"></button></div>
+<div id="lessonsList"></div>
+</main>
+<footer><div class="bar" style="justify-content:center"><button id="installBtn">📲 Installer JUNIOR ENGLISH</button></div>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité • Version 2.0</footer>
+<dialog id="about">
+<h2>JUNIOR ENGLISH 🇬🇧</h2>
+<p>Application éducative gratuite : résumés clairs sur la grammaire anglaise (FR/EN) avec lecture à voix haute, même sans internet.</p>
+<p><strong>Créateur : SAVY Kokou Emmanuel Junior</strong><br>Développeur & créateur d'applications éducatives, passionné de la langue anglaise, je mets la technologie au service de la réussite scolaire.<br>✅ Application originale</p>
+<p>🔒 Aucune inscription. Seules des statistiques anonymes de visite sont mesurées via GoatCounter.</p>
+<p><a href="https://juniorenglish.github.io/">🌐 juniorenglish.github.io</a><br><a href="https://wa.me/2290197262464">💬 WhatsApp +229 01 97 26 24 64</a><br><a href="mailto:schoolconnect852005@gmail.com">✉️ schoolconnect852005@gmail.com</a></p>
+<form method="dialog"><button>Fermer</button></form>
+</dialog>
+<script>
+// id|niveau|titre FR|titre EN|formule|formule EN|aff|trad|neg|trad|question|trad|repères|règle FR|règle EN
+const LESSONS = `present-simple|beginner|Present Simple (Présent simple)|Present Simple|S + V (+s/es à la 3e pers. du singulier)|S + V (+s/es for he/she/it)|I speak English. / She speaks English.|Je parle anglais. / Elle parle anglais.|He does not (doesn’t) play football.|Il ne joue pas au football.|Do you understand this lesson?|Comprends-tu cette leçon ?|always, usually, often, sometimes, never, every day|Vérités générales, habitudes et routines.|General truths, habits and daily routines.
+present-continuous|beginner|Present Continuous (Présent continu)|Present Continuous|S + am/is/are + V-ing|S + am/is/are + V-ing|She is reading a book right now.|Elle est en train de lire un livre.|They are not (aren’t) sleeping.|Ils ne dorment pas.|Are you studying English?|Es-tu en train d’étudier l’anglais ?|now, right now, at the moment, look!, listen!|Action en train de se dérouler au moment où l’on parle.|Actions happening right now.
+past-simple|beginner|Past Simple (Prétérit)|Past Simple|S + V-ed (ou verbe irrégulier)|S + V-ed (or irregular verb)|We visited Cotonou yesterday. / I went home.|Nous avons visité Cotonou hier. / Je suis rentré.|She did not (didn’t) come to school.|Elle n’est pas venue à l’école.|Did you finish your homework?|As-tu fini tes devoirs ?|yesterday, last week, ago, in 2020|Action terminée à un moment précis du passé.|Completed actions at a specific past time.
+future-will|beginner|Futur avec Will|Future Simple (Will)|S + will + base verbale|S + will + base verb|I will succeed in my exam.|Je réussirai mon examen.|They will not (won’t) be late.|Ils ne seront pas en retard.|Will you help me?|Vas-tu m’aider ?|tomorrow, next week, soon, I think|Décisions spontanées, promesses et prédictions.|Spontaneous decisions, promises and predictions.
+going-to|beginner|Futur avec Be Going To|Be Going To|S + am/is/are + going to + base verbale|S + am/is/are + going to + base verb|I am going to revise tonight.|Je vais réviser ce soir.|He is not going to quit.|Il ne va pas abandonner.|Are you going to travel?|Vas-tu voyager ?|tonight, tomorrow, next month|Projet déjà décidé ou prédiction évidente.|Plans or predictions based on evidence.
+past-continuous|intermediate|Past Continuous (Passé continu)|Past Continuous|S + was/were + V-ing|S + was/were + V-ing|I was sleeping when you called.|Je dormais quand tu as appelé.|We were not watching TV.|Nous ne regardions pas la télé.|What were you doing at 8 pm?|Que faisais-tu à 20h ?|while, when, at 8 pm yesterday|Action en cours dans le passé, souvent interrompue.|Ongoing past action, often interrupted.
+present-perfect|intermediate|Present Perfect|Present Perfect|S + have/has + participe passé|S + have/has + past participle|She has lived here for five years.|Elle vit ici depuis cinq ans.|I have not (haven’t) seen that movie.|Je n’ai pas vu ce film.|Have you ever visited Paris?|As-tu déjà visité Paris ?|already, yet, just, ever, never, since, for|Lien entre le passé et le présent.|Connects past and present.
+past-perfect|advanced|Past Perfect (Plus-que-parfait)|Past Perfect|S + had + participe passé|S + had + past participle|When I arrived, the bus had already left.|Quand je suis arrivé, le bus était déjà parti.|He had not studied before the test.|Il n’avait pas étudié avant le contrôle.|Had she finished before noon?|Avait-elle fini avant midi ?|already, before, after, by the time|Action terminée avant une autre action passée.|An action completed before another past action.
+present-perfect-continuous|advanced|Present Perfect Continuous|Present Perfect Continuous|S + have/has been + V-ing|S + have/has been + V-ing|I have been learning English for two hours.|J’apprends l’anglais depuis deux heures.|She has not been working today.|Elle n’a pas travaillé aujourd’hui.|How long have you been waiting?|Depuis combien de temps attends-tu ?|for, since, all morning, lately|Durée d’une action qui continue.|Duration of an action that continues.
+future-continuous|advanced|Future Continuous (Futur continu)|Future Continuous|S + will be + V-ing|S + will be + V-ing|Tomorrow at 9 am, I will be writing my exam.|Demain à 9h, je serai en train de composer.|He will not be working tonight.|Il ne travaillera pas ce soir.|Will you be waiting for me?|Seras-tu en train de m’attendre ?|this time tomorrow, at 9 am tomorrow|Action en cours à un moment précis du futur.|An action in progress at a future time.`.split('\n').map((line) => {
+  const keys = 'id level titleFr titleEn formula formulaEn aff affTr neg negTr q qTr signals ruleFr ruleEn'.split(' ');
+  const o = Object.fromEntries(line.split('|').map((v, i) => [keys[i], v]));
+  o.audio = [o.titleEn, o.aff, o.neg, o.q].join('. ');
+  return o;
+});
+const UI = {
+  fr: {all:'Tous',beginner:'Débutant',intermediate:'Intermédiaire',advanced:'Avancé',listen:'🔊 Écouter le cours',stop:'⏹ Arrêter'},
+  en: {all:'All',beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced',listen:'🔊 Listen',stop:'⏹ Stop'}
+};
+let lang = 'fr', currentLevel = 'all';
+try { lang = localStorage.getItem('je_lang') === 'en' ? 'en' : 'fr'; } catch (e) {}
+function stopAudio() {
+  window.speechSynthesis?.cancel();
+  document.querySelectorAll('.btn-listen').forEach((b) => { b.classList.remove('playing'); b.textContent = UI[lang].listen; });
+}
+function renderUI() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-level]').forEach((b) => { b.textContent = UI[lang][b.dataset.level]; b.classList.toggle('active', b.dataset.level === currentLevel); });
+  const list = document.getElementById('lessonsList');
+  list.innerHTML = '';
+  LESSONS.filter((l) => currentLevel === 'all' || l.level === currentLevel).forEach((l) => {
+    const fr = lang === 'fr';
+    const card = document.createElement('article');
+    card.className = 'lesson-card';
+    const row = (icon, text, tr) => `<p>${icon} <strong>${text}</strong>${fr ? `<br><em>${tr}</em>` : ''}</p>`;
+    card.innerHTML = `<h2>${fr ? l.titleFr : l.titleEn}</h2><div class="formula">${fr ? l.formula : l.formulaEn}</div>${row('➕', l.aff, l.affTr)}${row('➖', l.neg, l.negTr)}${row('❓', l.q, l.qTr)}<p>⏱ ${l.signals}</p><p>💡 ${fr ? l.ruleFr : l.ruleEn}</p><button class="btn-listen">${UI[lang].listen}</button>`;
+    const btn = card.querySelector('.btn-listen');
+    btn.onclick = () => {
+      if (!window.speechSynthesis) return alert('Lecture vocale indisponible sur ce navigateur.');
+      const playing = btn.classList.contains('playing');
+      stopAudio();
+      if (playing) return;
+      const u = new SpeechSynthesisUtterance(l.audio);
+      u.lang = 'en-US'; u.rate = 0.92; u.onend = u.onerror = stopAudio;
+      btn.classList.add('playing'); btn.textContent = UI[lang].stop;
+      speechSynthesis.speak(u);
     };
+    list.appendChild(card);
+  });
+}
+document.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => { stopAudio(); lang = b.dataset.lang; try { localStorage.setItem('je_lang', lang); } catch (e) {} renderUI(); }; });
+document.querySelectorAll('[data-level]').forEach((b) => { b.onclick = () => { stopAudio(); currentLevel = b.dataset.level; renderUI(); }; });
+document.getElementById('openAbout').onclick = () => document.getElementById('about').showModal();
+let prompt_ = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt_ = e; });
+document.getElementById('installBtn').onclick = () => {
+  if (prompt_) { prompt_.prompt(); prompt_ = null; }
+  else alert('Android / Chrome : menu (⋮) puis « Ajouter à l’écran d’accueil ».\niPhone / Safari : Partager puis « Sur l’écran d’accueil ».');
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
+<script>
+// JUNIOR ENGLISH : sommaire, recherche, nouvelles leçons et quiz
+(() => {
+// id|niveau|titre FR|titre EN|formule|formule EN|aff|trad|neg|trad|question|trad|repères|règle FR|règle EN
+const NEW = `be-have-do|beginner|Be, Have, Do|Be, Have, Do|be: am/is/are · have: have/has · do: do/does|be: am/is/are · have: have/has · do: do/does|I am a student. She has a book.|Je suis élève. Elle a un livre.|He does not have a pen.|Il n’a pas de stylo.|Are you ready?|Es-tu prêt ?|am, is, are, has, does|Ces verbes servent seuls ou comme auxiliaires.|These verbs work alone or as auxiliaries.
+past-perfect-continuous|advanced|Past Perfect Continuous|Past Perfect Continuous|S + had been + V-ing|S + had been + V-ing|She had been waiting for an hour when he came.|Elle attendait depuis une heure quand il est venu.|I had not been sleeping well.|Je ne dormais pas bien depuis un moment.|Had you been studying?|Étais-tu en train d’étudier depuis un moment ?|for, since, before, when|Durée d’une action jusqu’à un moment du passé.|Duration of an action up to a past moment.
+future-perfect|advanced|Future Perfect|Future Perfect|S + will have + participe passé|S + will have + past participle|By June, I will have finished the syllabus.|D’ici juin, j’aurai terminé le programme.|He will not have arrived by noon.|Il ne sera pas arrivé avant midi.|Will you have finished by 5?|Auras-tu fini avant 17h ?|by, by the time|Action achevée avant un moment du futur.|Action completed before a future moment.
+if-0|beginner|If Clause type 0|Zero Conditional|If + présent, présent|If + present, present|If you heat ice, it melts.|Si l’on chauffe la glace, elle fond.|If it does not rain, plants die.|S’il ne pleut pas, les plantes meurent.|What happens if you mix blue and yellow?|Que se passe-t-il si on mélange bleu et jaune ?|if, when|Vérités générales.|General truths.
+if-1|beginner|If Clause type 1|First Conditional|If + présent, will + base|If + present, will + base|If you work hard, you will pass.|Si tu travailles dur, tu réussiras.|If it rains, we will not go out.|S’il pleut, nous ne sortirons pas.|What will you do if you fail?|Que feras-tu si tu échoues ?|if, unless|Situation possible dans le futur.|Possible future situation.
+if-2|intermediate|If Clause type 2|Second Conditional|If + prétérit, would + base|If + past simple, would + base|If I were rich, I would build a school.|Si j’étais riche, je construirais une école.|If I had time, I would not refuse.|Si j’avais le temps, je ne refuserais pas.|What would you do if you were president?|Que ferais-tu si tu étais président ?|if, were|Situation imaginaire ou peu probable.|Imaginary or unlikely situation.
+if-3|advanced|If Clause type 3|Third Conditional|If + past perfect, would have + participe passé|If + past perfect, would have + past participle|If she had studied, she would have passed.|Si elle avait étudié, elle aurait réussi.|If we had left early, we would not have missed the bus.|Si nous étions partis tôt, nous n’aurions pas raté le bus.|Would you have come if I had called?|Serais-tu venu si j’avais appelé ?|if + had|Regret ou hypothèse sur le passé.|Unreal past situation.
+if-mixed|advanced|If Clauses mixtes|Mixed Conditionals|If + past perfect, would + base|If + past perfect, would + base|If I had slept, I would not be tired now.|Si j’avais dormi, je ne serais pas fatigué maintenant.|If he had not moved, he would not live here.|S’il n’avait pas déménagé, il ne vivrait pas ici.|Where would you be if you had not come?|Où serais-tu si tu n’étais pas venu ?|now, today|Cause passée, conséquence présente.|Past cause, present result.
+modals|intermediate|Les modaux|Modal Verbs|S + modal + base verbale|S + modal + base verb|You must respect the rules.|Tu dois respecter les règles.|You should not cheat.|Tu ne devrais pas tricher.|Can you swim?|Sais-tu nager ?|can, could, may, might, must, should|Capacité, permission, conseil, obligation. Pas de s ni de to.|Ability, permission, advice, obligation. No s, no to.
+passive|intermediate|La voix passive|Passive Voice|S + be + participe passé (+ by)|S + be + past participle (+ by)|This house was built in 1990.|Cette maison a été construite en 1990.|English is not spoken here.|On ne parle pas anglais ici.|Was the letter sent?|La lettre a-t-elle été envoyée ?|by|On met l’accent sur l’action ou son objet.|Focus on the action or its receiver.
+reported|advanced|Le discours indirect|Reported Speech|S + said (that) + temps reculé|S + said (that) + backshifted tense|He said that he was tired.|Il a dit qu’il était fatigué.|She said she did not know.|Elle a dit qu’elle ne savait pas.|He asked me where I lived.|Il m’a demandé où j’habitais.|said, told, asked|Après « said », le temps recule souvent d’un cran.|After said, the tense usually moves back.`;
+const K = 'id level titleFr titleEn formula formulaEn aff affTr neg negTr q qTr signals ruleFr ruleEn'.split(' ');
+NEW.split('\n').forEach((line) => {
+  const o = Object.fromEntries(line.split('|').map((v, i) => [K[i], v]));
+  o.audio = [o.titleEn, o.aff, o.neg, o.q].join('. ');
+  LESSONS.push(o);
+});
 
-    let lang = localStorage.getItem('je_lang') || 'fr';
-    let currentLevel = 'all';
-    let playingId = null;
+// question|bonne réponse|fausse|fausse
+const QUIZ = {
+'be-have-do':'She ___ a student.|is|are|am','present-simple':'He ___ football.|plays|play|playing','present-continuous':'Look! It ___.|is raining|rains|rain',
+'present-perfect':'I ___ here since 2020.|have lived|live|am living','present-perfect-continuous':'She ___ for two hours.|has been reading|is reading|reads',
+'past-simple':'We ___ home yesterday.|went|go|gone','past-continuous':'I ___ when you called.|was sleeping|sleep|am sleeping','past-perfect':'The bus ___ before I arrived.|had left|has left|leaves',
+'past-perfect-continuous':'He was tired: he ___ all day.|had been working|has been working|works','future-will':'I ___ you tomorrow.|will call|called|calling','going-to':'She is going ___ Paris.|to visit|visit|visiting',
+'future-continuous':'At 9 tomorrow, I ___.|will be working|worked|am work','future-perfect':'By 2030, he ___ his studies.|will have finished|finished|has finish',
+'if-0':'If you heat water to 100 °C, it ___.|boils|would boil|boiled','if-1':'If it rains, I ___ at home.|will stay|would stay|stayed','if-2':'If I ___ you, I would study.|were|am|will be',
+'if-3':'If he had run, he ___ the bus.|would have caught|will catch|catches','if-mixed':'If I had eaten, I ___ hungry now.|would not be|will not be|was not',
+'modals':'You ___ wear a helmet. It is the law.|must|might|would','passive':'The cake ___ by Ama.|was made|made|was make','reported':'“I am busy.” → He said he ___ busy.|was|is being|will'};
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
-    }
+const CATS = [
+  ['bases','🧱 Les bases','be-have-do'],
+  ['present','🟢 Temps du présent','present-simple present-continuous present-perfect present-perfect-continuous'],
+  ['past','🟠 Temps du passé','past-simple past-continuous past-perfect past-perfect-continuous'],
+  ['future','🔵 Le futur','future-will going-to future-continuous future-perfect'],
+  ['if','🔀 If clauses','if-0 if-1 if-2 if-3 if-mixed'],
+  ['more','🚀 Pour aller plus loin','modals passive reported'],
+  ['review','📚 Révisions','']
+];
+const VERBS = 'be was been,begin began begun,break broke broken,bring brought brought,buy bought bought,come came come,do did done,drink drank drunk,eat ate eaten,give gave given,go went gone,have had had,know knew known,make made made,read read read,see saw seen,speak spoke spoken,take took taken,teach taught taught,write wrote written';
 
-    function stopAudio() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      playingId = null;
-      document.querySelectorAll('.btn-listen').forEach((b) => {
-        b.classList.remove('playing');
-        b.textContent = UI[lang].listen;
-      });
-    }
+document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1';
+document.head.insertAdjacentHTML('beforeend', `<style>.nav-btn{display:block;width:100%;text-align:left;background:#fff;color:#111827;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;font-size:.95rem;font-weight:700;cursor:pointer}#search{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:1rem;margin-bottom:10px}.pair{display:flex;gap:8px}table{width:100%;background:#fff;border-collapse:collapse;font-size:.85rem}td{border:1px solid var(--border);padding:6px}</style>`);
+const list = document.getElementById('lessonsList');
+list.insertAdjacentHTML('beforebegin', '<input id="search" type="search" placeholder="Rechercher / Search"><div id="nav"></div>');
+const nav = document.getElementById('nav'), search = document.getElementById('search');
+const original = renderUI;
+const byId = (id) => LESSONS.find((l) => l.id === id);
+const title = (l) => (lang === 'fr' ? l.titleFr : l.titleEn);
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function button(text, hash, parent = nav) {
+  const b = document.createElement('button');
+  b.className = 'nav-btn'; b.textContent = text;
+  b.onclick = () => { search.value = ''; location.hash = hash; stopAudio(); renderUI(); };
+  parent.appendChild(b);
+}
+function addQuiz(card, id) {
+  const [question, good, ...bad] = QUIZ[id].split('|');
+  const box = document.createElement('div');
+  box.innerHTML = `<p><strong>📝 Quiz :</strong> ${question}</p>`;
+  [good, ...bad].sort(() => Math.random() - 0.5).forEach((choice) => {
+    const b = document.createElement('button');
+    b.className = 'nav-btn'; b.textContent = choice;
+    b.onclick = () => { b.textContent = choice + (choice === good ? ' ✅' : ' ❌'); };
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+}
 
-    function playAudio(lesson, btn) {
-      if (!('speechSynthesis' in window)) {
-        showToast(UI[lang].noSpeech);
-        return;
-      }
-      if (playingId === lesson.id) {
-        stopAudio();
-        return;
-      }
-      stopAudio();
-      const utter = new SpeechSynthesisUtterance(lesson.audio);
-      utter.lang = 'en-US';
-      utter.rate = 0.92;
-      utter.onend = () => stopAudio();
-      utter.onerror = () => stopAudio();
-      playingId = lesson.id;
-      btn.classList.add('playing');
-      btn.textContent = UI[lang].stop;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function levelLabel(lvl) {
-      if (lvl === 'beginner') return UI[lang].beginner;
-      if (lvl === 'intermediate') return UI[lang].intermediate;
-      return UI[lang].advanced;
-    }
-
-    function renderUI() {
-      const t = UI[lang];
-      document.documentElement.lang = lang;
-      document.getElementById('btnFr').classList.toggle('active', lang === 'fr');
-      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
-      document.getElementById('openAbout').textContent = t.about;
-      document.getElementById('installBtn').textContent = t.install;
-      document.getElementById('creditMini').textContent = t.credit;
-      document.getElementById('closeAbout').textContent = t.close;
-
-      document.querySelectorAll('.level-chip').forEach((chip) => {
-        const l = chip.dataset.level;
-        chip.textContent = t[l];
-        chip.classList.toggle('active', l === currentLevel);
-      });
-
-      const list = document.getElementById('lessonsList');
-      list.innerHTML = '';
-
-      const filtered = currentLevel === 'all'
-        ? LESSONS
-        : LESSONS.filter((x) => x.level === currentLevel);
-
-      filtered.forEach((lesson) => {
-        const card = document.createElement('article');
-        card.className = 'lesson-card';
-
-        const title = lang === 'fr' ? lesson.titleFr : lesson.titleEn;
-        const formula = lang === 'fr' ? lesson.formula : lesson.formulaEn;
-        const rule = lang === 'fr' ? lesson.ruleFr : lesson.ruleEn;
-
-        card.innerHTML = `
-          <div class="lesson-top">
-            <h2 class="lesson-title">${title}</h2>
-            <span class="level-badge">${levelLabel(lesson.level)}</span>
-          </div>
-          <div class="formula-box">
-            <div class="formula-label">${t.formula}</div>
-            <div class="formula-text">${formula}</div>
-          </div>
-          <div class="row-item"><strong>➕ ${t.aff}:</strong> <span class="en-ex">${lesson.aff}</span>${lang === 'fr' ? ` <span class="fr-tr">(${lesson.affTr})</span>` : ''}</div>
-          <div class="row-item"><strong>➖ ${t.neg}:</strong> <span class="en-ex">${lesson.neg}</span>${lang === 'fr' ? ` <span class="fr-tr">(${lesson.negTr})</span>` : ''}</div>
-          <div class="row-item"><strong>❓ ${t.q}:</strong> <span class="en-ex">${lesson.q}</span>${lang === 'fr' ? ` <span class="fr-tr">(${lesson.qTr})</span>` : ''}</div>
-          <div class="row-item"><strong>⏱ ${t.signals}:</strong> ${lesson.signals}</div>
-          <div class="row-item"><strong>💡 ${t.rule}:</strong> ${rule}</div>
-        `;
-
-        const audioRow = document.createElement('div');
-        audioRow.className = 'audio-row';
-
-        const listenBtn = document.createElement('button');
-        listenBtn.className = 'btn-listen';
-        listenBtn.textContent = t.listen;
-        listenBtn.addEventListener('click', () => playAudio(lesson, listenBtn));
-
-        audioRow.appendChild(listenBtn);
-        card.appendChild(audioRow);
-        list.appendChild(card);
-      });
-    }
-
-    document.getElementById('btnFr').addEventListener('click', () => {
-      stopAudio();
-      lang = 'fr';
-      localStorage.setItem('je_lang', lang);
-      renderUI();
-    });
-
-    document.getElementById('btnEn').addEventListener('click', () => {
-      stopAudio();
-      lang = 'en';
-      localStorage.setItem('je_lang', lang);
-      renderUI();
-    });
-
-    document.querySelectorAll('.level-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        stopAudio();
-        currentLevel = chip.dataset.level;
-        renderUI();
-      });
-    });
-
-    // Modale À propos
-    const modal = document.getElementById('aboutModal');
-    document.getElementById('openAbout').addEventListener('click', () => modal.classList.add('open'));
-    document.getElementById('closeAbout').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-
-    // Installation PWA
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
-    document.getElementById('installBtn').addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        alert("Pour installer JUNIOR ENGLISH sur ton téléphone :\n• Android / Chrome : menu (⋮) puis « Ajouter à l'écran d'accueil ».\n• iPhone / Safari : Partager puis « Sur l'écran d'accueil ».");
-      }
-    });
-
-    // Service Worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
-    }
-
-    renderUI();
-  </script>
+renderUI = function () {
+  original();
+  const shown = LESSONS.filter((l) => currentLevel === 'all' || l.level === currentLevel);
+  const cards = [...list.children];
+  cards.forEach((c) => { c.hidden = true; });
+  nav.innerHTML = '';
+  const key = location.hash.slice(1), term = norm(search.value.trim());
+  const cat = CATS.find((c) => c[0] === key), lesson = byId(key);
+  if (term) {
+    shown.filter((l) => norm([l.titleFr, l.titleEn, l.formula, l.signals].join(' ')).includes(term))
+      .forEach((l) => button(title(l), l.id));
+    if (!nav.children.length) nav.textContent = 'Aucune leçon trouvée. Essayez un autre mot.';
+  } else if (lesson) {
+    const parent = CATS.find((c) => c[2].split(' ').includes(key));
+    button('← ' + parent[1], parent[0]);
+    const i = shown.indexOf(lesson);
+    if (i >= 0) { cards[i].hidden = false; addQuiz(cards[i], key); }
+    else nav.append('Cette leçon est dans un autre niveau : touchez « Tous ».');
+    const order = CATS.flatMap((c) => c[2].split(' ')).filter((id) => id && shown.includes(byId(id)));
+    const n = order.indexOf(key);
+    const pair = document.createElement('div'); pair.className = 'pair';
+    if (n > 0) button('← Précédent', order[n - 1], pair);
+    if (n >= 0 && n < order.length - 1) button('Suivant →', order[n + 1], pair);
+    list.querySelector('.pair')?.remove(); list.appendChild(pair);
+  } else if (key === 'review') {
+    button('← Sommaire', '');
+    nav.insertAdjacentHTML('beforeend', '<h3>Les temps</h3><table>' + LESSONS.filter((l) => /present|past|future|going/.test(l.id)).map((l) => `<tr><td>${l.titleEn}</td><td>${l.formula}</td></tr>`).join('') + '</table><h3>Verbes irréguliers</h3><table>' + VERBS.split(',').map((v) => '<tr><td>' + v.split(' ').join('</td><td>') + '</td></tr>').join('') + '</table>');
+  } else if (cat) {
+    button('← Sommaire', '');
+    cat[2].split(' ').map(byId).filter((l) => shown.includes(l)).forEach((l) => button(title(l), l.id));
+  } else {
+    CATS.forEach((c) => button(c[1], c[0]));
+  }
+  list.querySelectorAll(':scope > .pair').forEach((p) => { if (!lesson || term) p.remove(); });
+};
+search.oninput = () => { stopAudio(); renderUI(); };
+window.addEventListener('hashchange', () => { stopAudio(); renderUI(); scrollTo(0, 0); });
+renderUI();
+})();
+</script>
 </body>
 </html>
