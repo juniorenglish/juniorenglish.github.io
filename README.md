@@ -1,1 +1,19 @@
-# JUNIOR ENGLISH 🇬🇧  **JUNIOR ENGLISH** est une application éducative gratuite, rapide et sans publicité conçue pour aider les élèves, étudiants et apprenants à maîtriser les **bases et la formation des temps en anglais**. Elle réunit des fiches de cours claires et structurées avec une **lecture audio à voix haute intégrée**, accessibles directement sur téléphone — même **sans connexion internet** (PWA).  ---  ## 🎯 Objectif du projet  Rendre l'apprentissage de la grammaire anglaise simple, accessible et pratique pour tous, y compris sur les téléphones modestes ou dans les zones à connexion limitée. Chaque résumé va droit à l'essentiel : règle de formation, exemples concrets et prononciation audio immédiate.  ---  ## ✨ Fonctionnalités principales  - 📚 **Résumés clairs sur les temps en anglais** : *Present Simple*, *Present Continuous*, *Past Simple*, *Past Continuous*, *Present Perfect*, *Future*, etc. - 🧩 **Structure pédagogique complète** : forme affirmative, négative, interrogative, marqueurs temporels et exemples faciles à retenir. - 🔊 **Lecture à voix haute intégrée** : écoute instantanée des règles et exemples pour améliorer la prononciation et la compréhension orale. - ⚡ **Ultra-rapide & hors-ligne (PWA)** : installable sur l'écran d'accueil (Android, iOS, PC) et consultable sans internet après le premier chargement. - 🔒 **Respect total de la vie privée** : aucune inscription, aucun compte obligatoire, aucune publicité intrusive. Seules des statistiques anonymes de visite sont mesurées via GoatCounter.  ---  ## 📱 Comment utiliser l'application ?  1. Ouvre le lien officiel dans ton navigateur. 2. Choisis le temps ou le résumé que tu veux réviser. 3. Appuie sur **Lire à voix haute** pour écouter la prononciation. 4. *(Optionnel)* Installe l'application sur ton écran d'accueil pour y accéder même hors ligne.  ---  ## 👨‍💻 Créateur  **SAVY Kokou Emmanuel Junior**   Développeur & créateur d'applications éducatives   *Créateur d'applications éducatives et passionné de la langue anglaise, je mets la technologie au service de la réussite scolaire.*  - 💬 **WhatsApp** : `+229 01 97 26 24 64` - ✉️ **Email** : `schoolconnect852005@gmail.com`  ---  ## 🔗 Accéder à l'application  👉 **https://juniorenglish.github.io/**  ---  > © 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité
+# JUNIOR ENGLISH 🇬🇧 — par SAVY Kokou Emmanuel Junior
+
+Application gratuite et sans publicité pour aider les élèves et les candidats à maîtriser l’essentiel de la grammaire anglaise.
+
+👉 **[juniorenglish.github.io](https://juniorenglish.github.io/)**
+
+## Au programme
+
+- Les temps, les *if clauses*, les modaux, la voix passive et le discours indirect
+- Lecture audio, quiz et recherche
+- Fonctionne hors ligne après la première ouverture
+
+## Créateur
+
+**SAVY Kokou Emmanuel Junior**, créateur d’applications éducatives.
+
+[WhatsApp](https://wa.me/2290197262464) · [Email](mailto:schoolconnect852005@gmail.com)
+
+© 2026 SAVY Kokou Emmanuel Junior
