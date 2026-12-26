@@ -1,24 +1,11 @@
-const CACHE_NAME = 'junior-english-v4';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) =>
-    Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
-  self.clients.claim();
-});
-// Réseau d'abord (mises à jour visibles), cache si hors-ligne
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(e.request).then((res) => {
-      if (res.ok) {
-        const copy = res.clone();
-        e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)));
-      }
-      return res;
-    }).catch(() => caches.match(e.request).then((c) => c || caches.match('/index.html')))
-  );
+const CACHE='junior-english-v6';
+const ASSETS=['/','/index.html','/manifest.json','/icon-192.png','/icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>c.add(new Request(a,{cache:'reload'})).catch(()=>{})))));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))));self.clients.claim()});
+// Copie locale d'abord (ouverture rapide), mise à jour en arrière-plan
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+  const net=fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone())}return r});
+  e.waitUntil(net.catch(()=>{}));
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(c=>c||net.catch(()=>caches.match('/index.html'))));
 });

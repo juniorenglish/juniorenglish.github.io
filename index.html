@@ -18,42 +18,23 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JUNIOR ENGLISH","url":"https://juniorenglish.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"author":{"@type":"Person","name":"SAVY Kokou Emmanuel Junior","email":"schoolconnect852005@gmail.com"}}</script>
 <script data-goatcounter="https://juniorenglish.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
-:root{--primary:#1d4ed8;--border:#e5e7eb}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f4f6fb;color:#111827;line-height:1.45}
-header{position:sticky;top:0;background:#1e3a8a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
-main{max-width:520px;margin:auto;padding:14px 16px}
-button{font:inherit;cursor:pointer}
-.bar{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
-.bar button,header button,.btn-listen{border:1px solid var(--primary);background:#fff;color:var(--primary);border-radius:10px;padding:8px 12px;white-space:nowrap;font-weight:600}
-.bar button.active,.btn-listen.playing{background:var(--primary);color:#fff}
-.lesson-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
-.lesson-card h2{font-size:1.1rem;margin:0 0 8px}
-.formula{border-left:4px solid var(--primary);background:#eff6ff;padding:10px;font-weight:700}
-.btn-listen{width:100%}
-dialog{border:0;border-radius:16px;max-width:400px;width:92%}
-footer{text-align:center;padding:16px;font-size:.8rem;color:#6b7280}
-</style>
-</head>
-<body>
-<header><span>JUNIOR ENGLISH 🇬🇧</span><button id="openAbout">À propos</button></header>
-<main>
-<div class="bar"><button data-lang="fr">🇫🇷 Français</button><button data-lang="en">🇬🇧 English</button></div>
-<div class="bar"><button data-level="all"></button><button data-level="beginner"></button><button data-level="intermediate"></button><button data-level="advanced"></button></div>
-<div id="lessonsList"></div>
-</main>
-<footer><div class="bar" style="justify-content:center"><button id="installBtn">📲 Installer JUNIOR ENGLISH</button></div>© 2026 SAVY Kokou Emmanuel Junior • Application gratuite sans publicité • Version 2.0</footer>
-<dialog id="about">
-<h2>JUNIOR ENGLISH 🇬🇧</h2>
-<p>Application éducative gratuite : résumés clairs sur la grammaire anglaise (FR/EN) avec lecture à voix haute, même sans internet.</p>
-<p><strong>Créateur : SAVY Kokou Emmanuel Junior</strong><br>Développeur & créateur d'applications éducatives, passionné de la langue anglaise, je mets la technologie au service de la réussite scolaire.<br>✅ Application originale</p>
-<p>🔒 Aucune inscription. Seules des statistiques anonymes de visite sont mesurées via GoatCounter.</p>
-<p><a href="https://juniorenglish.github.io/">🌐 juniorenglish.github.io</a><br><a href="https://wa.me/2290197262464">💬 WhatsApp +229 01 97 26 24 64</a><br><a href="mailto:schoolconnect852005@gmail.com">✉️ schoolconnect852005@gmail.com</a></p>
-<form method="dialog"><button>Fermer</button></form>
-</dialog>
+:root{--bg:#f4f6fb;--card:#fff;--text:#111827;--muted:#5b6472;--line:#e5e7eb;--blue:#1d4ed8;--hl:#fde68a}
+.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#a8b3c5;--line:#334155;--blue:#60a5fa;--hl:#854d0e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{position:sticky;top:0;z-index:2;background:#1e3a8a;color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center}header b{flex:1}
+header button{background:transparent;border:1px solid #93c5fd;color:#fff;border-radius:8px;padding:6px 10px;font:inherit}
+main{max-width:520px;margin:auto;padding:14px}
+.box,.item,input{display:block;width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font:inherit;text-align:left}
+.item{font-weight:700}.btn{border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+#play{display:block;margin:auto;width:64px;height:64px;border-radius:50%;border:5px solid #bfdbfe;background:#1d4ed8;color:#fff;font-size:22px}
+input[type=range]{padding:0;margin:12px 0 0;accent-color:var(--blue)}.on{background:var(--hl)}small{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:.85rem}td{border:1px solid var(--line);padding:5px}footer{text-align:center;font-size:.8rem;padding:12px;color:var(--muted)}
+</style></head><body>
+<header><b>JUNIOR ENGLISH 🇬🇧</b><button id="size" aria-label="Taille du texte">A+</button><button id="theme" aria-label="Mode sombre">🌙</button><button id="about">À propos</button></header>
+<main id="app"></main>
+<footer><div class="row"><button class="btn" id="install" hidden>📲 Installer l’application</button><button class="btn" id="share">Partager</button><a class="btn" id="report">Signaler une erreur</a></div><p id="help"></p>© 2026 SAVY Kokou Emmanuel Junior · Application gratuite sans publicité</footer>
 <script>
-// id|niveau|titre FR|titre EN|formule|formule EN|aff|trad|neg|trad|question|trad|repères|règle FR|règle EN
-const LESSONS = `present-simple|beginner|Present Simple (Présent simple)|Present Simple|S + V (+s/es à la 3e pers. du singulier)|S + V (+s/es for he/she/it)|I speak English. / She speaks English.|Je parle anglais. / Elle parle anglais.|He does not (doesn’t) play football.|Il ne joue pas au football.|Do you understand this lesson?|Comprends-tu cette leçon ?|always, usually, often, sometimes, never, every day|Vérités générales, habitudes et routines.|General truths, habits and daily routines.
+const OLD=`present-simple|beginner|Present Simple (Présent simple)|Present Simple|S + V (+s/es à la 3e pers. du singulier)|S + V (+s/es for he/she/it)|I speak English. / She speaks English.|Je parle anglais. / Elle parle anglais.|He does not (doesn’t) play football.|Il ne joue pas au football.|Do you understand this lesson?|Comprends-tu cette leçon ?|always, usually, often, sometimes, never, every day|Vérités générales, habitudes et routines.|General truths, habits and daily routines.
 present-continuous|beginner|Present Continuous (Présent continu)|Present Continuous|S + am/is/are + V-ing|S + am/is/are + V-ing|She is reading a book right now.|Elle est en train de lire un livre.|They are not (aren’t) sleeping.|Ils ne dorment pas.|Are you studying English?|Es-tu en train d’étudier l’anglais ?|now, right now, at the moment, look!, listen!|Action en train de se dérouler au moment où l’on parle.|Actions happening right now.
 past-simple|beginner|Past Simple (Prétérit)|Past Simple|S + V-ed (ou verbe irrégulier)|S + V-ed (or irregular verb)|We visited Cotonou yesterday. / I went home.|Nous avons visité Cotonou hier. / Je suis rentré.|She did not (didn’t) come to school.|Elle n’est pas venue à l’école.|Did you finish your homework?|As-tu fini tes devoirs ?|yesterday, last week, ago, in 2020|Action terminée à un moment précis du passé.|Completed actions at a specific past time.
 future-will|beginner|Futur avec Will|Future Simple (Will)|S + will + base verbale|S + will + base verb|I will succeed in my exam.|Je réussirai mon examen.|They will not (won’t) be late.|Ils ne seront pas en retard.|Will you help me?|Vas-tu m’aider ?|tomorrow, next week, soon, I think|Décisions spontanées, promesses et prédictions.|Spontaneous decisions, promises and predictions.
@@ -62,64 +43,8 @@ past-continuous|intermediate|Past Continuous (Passé continu)|Past Continuous|S 
 present-perfect|intermediate|Present Perfect|Present Perfect|S + have/has + participe passé|S + have/has + past participle|She has lived here for five years.|Elle vit ici depuis cinq ans.|I have not (haven’t) seen that movie.|Je n’ai pas vu ce film.|Have you ever visited Paris?|As-tu déjà visité Paris ?|already, yet, just, ever, never, since, for|Lien entre le passé et le présent.|Connects past and present.
 past-perfect|advanced|Past Perfect (Plus-que-parfait)|Past Perfect|S + had + participe passé|S + had + past participle|When I arrived, the bus had already left.|Quand je suis arrivé, le bus était déjà parti.|He had not studied before the test.|Il n’avait pas étudié avant le contrôle.|Had she finished before noon?|Avait-elle fini avant midi ?|already, before, after, by the time|Action terminée avant une autre action passée.|An action completed before another past action.
 present-perfect-continuous|advanced|Present Perfect Continuous|Present Perfect Continuous|S + have/has been + V-ing|S + have/has been + V-ing|I have been learning English for two hours.|J’apprends l’anglais depuis deux heures.|She has not been working today.|Elle n’a pas travaillé aujourd’hui.|How long have you been waiting?|Depuis combien de temps attends-tu ?|for, since, all morning, lately|Durée d’une action qui continue.|Duration of an action that continues.
-future-continuous|advanced|Future Continuous (Futur continu)|Future Continuous|S + will be + V-ing|S + will be + V-ing|Tomorrow at 9 am, I will be writing my exam.|Demain à 9h, je serai en train de composer.|He will not be working tonight.|Il ne travaillera pas ce soir.|Will you be waiting for me?|Seras-tu en train de m’attendre ?|this time tomorrow, at 9 am tomorrow|Action en cours à un moment précis du futur.|An action in progress at a future time.`.split('\n').map((line) => {
-  const keys = 'id level titleFr titleEn formula formulaEn aff affTr neg negTr q qTr signals ruleFr ruleEn'.split(' ');
-  const o = Object.fromEntries(line.split('|').map((v, i) => [keys[i], v]));
-  o.audio = [o.titleEn, o.aff, o.neg, o.q].join('. ');
-  return o;
-});
-const UI = {
-  fr: {all:'Tous',beginner:'Débutant',intermediate:'Intermédiaire',advanced:'Avancé',listen:'🔊 Écouter le cours',stop:'⏹ Arrêter'},
-  en: {all:'All',beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced',listen:'🔊 Listen',stop:'⏹ Stop'}
-};
-let lang = 'fr', currentLevel = 'all';
-try { lang = localStorage.getItem('je_lang') === 'en' ? 'en' : 'fr'; } catch (e) {}
-function stopAudio() {
-  window.speechSynthesis?.cancel();
-  document.querySelectorAll('.btn-listen').forEach((b) => { b.classList.remove('playing'); b.textContent = UI[lang].listen; });
-}
-function renderUI() {
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-lang]').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
-  document.querySelectorAll('[data-level]').forEach((b) => { b.textContent = UI[lang][b.dataset.level]; b.classList.toggle('active', b.dataset.level === currentLevel); });
-  const list = document.getElementById('lessonsList');
-  list.innerHTML = '';
-  LESSONS.filter((l) => currentLevel === 'all' || l.level === currentLevel).forEach((l) => {
-    const fr = lang === 'fr';
-    const card = document.createElement('article');
-    card.className = 'lesson-card';
-    const row = (icon, text, tr) => `<p>${icon} <strong>${text}</strong>${fr ? `<br><em>${tr}</em>` : ''}</p>`;
-    card.innerHTML = `<h2>${fr ? l.titleFr : l.titleEn}</h2><div class="formula">${fr ? l.formula : l.formulaEn}</div>${row('➕', l.aff, l.affTr)}${row('➖', l.neg, l.negTr)}${row('❓', l.q, l.qTr)}<p>⏱ ${l.signals}</p><p>💡 ${fr ? l.ruleFr : l.ruleEn}</p><button class="btn-listen">${UI[lang].listen}</button>`;
-    const btn = card.querySelector('.btn-listen');
-    btn.onclick = () => {
-      if (!window.speechSynthesis) return alert('Lecture vocale indisponible sur ce navigateur.');
-      const playing = btn.classList.contains('playing');
-      stopAudio();
-      if (playing) return;
-      const u = new SpeechSynthesisUtterance(l.audio);
-      u.lang = 'en-US'; u.rate = 0.92; u.onend = u.onerror = stopAudio;
-      btn.classList.add('playing'); btn.textContent = UI[lang].stop;
-      speechSynthesis.speak(u);
-    };
-    list.appendChild(card);
-  });
-}
-document.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => { stopAudio(); lang = b.dataset.lang; try { localStorage.setItem('je_lang', lang); } catch (e) {} renderUI(); }; });
-document.querySelectorAll('[data-level]').forEach((b) => { b.onclick = () => { stopAudio(); currentLevel = b.dataset.level; renderUI(); }; });
-document.getElementById('openAbout').onclick = () => document.getElementById('about').showModal();
-let prompt_ = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt_ = e; });
-document.getElementById('installBtn').onclick = () => {
-  if (prompt_) { prompt_.prompt(); prompt_ = null; }
-  else alert('Android / Chrome : menu (⋮) puis « Ajouter à l’écran d’accueil ».\niPhone / Safari : Partager puis « Sur l’écran d’accueil ».');
-};
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-</script>
-<script>
-// JUNIOR ENGLISH : sommaire, recherche, nouvelles leçons et quiz
-(() => {
-// id|niveau|titre FR|titre EN|formule|formule EN|aff|trad|neg|trad|question|trad|repères|règle FR|règle EN
-const NEW = `be-have-do|beginner|Be, Have, Do|Be, Have, Do|be: am/is/are · have: have/has · do: do/does|be: am/is/are · have: have/has · do: do/does|I am a student. She has a book.|Je suis élève. Elle a un livre.|He does not have a pen.|Il n’a pas de stylo.|Are you ready?|Es-tu prêt ?|am, is, are, has, does|Ces verbes servent seuls ou comme auxiliaires.|These verbs work alone or as auxiliaries.
+future-continuous|advanced|Future Continuous (Futur continu)|Future Continuous|S + will be + V-ing|S + will be + V-ing|Tomorrow at 9 am, I will be writing my exam.|Demain à 9h, je serai en train de composer.|He will not be working tonight.|Il ne travaillera pas ce soir.|Will you be waiting for me?|Seras-tu en train de m’attendre ?|this time tomorrow, at 9 am tomorrow|Action en cours à un moment précis du futur.|An action in progress at a future time.
+be-have-do|beginner|Be, Have, Do|Be, Have, Do|be: am/is/are · have: have/has · do: do/does|be: am/is/are · have: have/has · do: do/does|I am a student. She has a book.|Je suis élève. Elle a un livre.|He does not have a pen.|Il n’a pas de stylo.|Are you ready?|Es-tu prêt ?|am, is, are, has, does|Ces verbes servent seuls ou comme auxiliaires.|These verbs work alone or as auxiliaries.
 past-perfect-continuous|advanced|Past Perfect Continuous|Past Perfect Continuous|S + had been + V-ing|S + had been + V-ing|She had been waiting for an hour when he came.|Elle attendait depuis une heure quand il est venu.|I had not been sleeping well.|Je ne dormais pas bien depuis un moment.|Had you been studying?|Étais-tu en train d’étudier depuis un moment ?|for, since, before, when|Durée d’une action jusqu’à un moment du passé.|Duration of an action up to a past moment.
 future-perfect|advanced|Future Perfect|Future Perfect|S + will have + participe passé|S + will have + past participle|By June, I will have finished the syllabus.|D’ici juin, j’aurai terminé le programme.|He will not have arrived by noon.|Il ne sera pas arrivé avant midi.|Will you have finished by 5?|Auras-tu fini avant 17h ?|by, by the time|Action achevée avant un moment du futur.|Action completed before a future moment.
 if-0|beginner|If Clause type 0|Zero Conditional|If + présent, présent|If + present, present|If you heat ice, it melts.|Si l’on chauffe la glace, elle fond.|If it does not rain, plants die.|S’il ne pleut pas, les plantes meurent.|What happens if you mix blue and yellow?|Que se passe-t-il si on mélange bleu et jaune ?|if, when|Vérités générales.|General truths.
@@ -129,16 +54,27 @@ if-3|advanced|If Clause type 3|Third Conditional|If + past perfect, would have +
 if-mixed|advanced|If Clauses mixtes|Mixed Conditionals|If + past perfect, would + base|If + past perfect, would + base|If I had slept, I would not be tired now.|Si j’avais dormi, je ne serais pas fatigué maintenant.|If he had not moved, he would not live here.|S’il n’avait pas déménagé, il ne vivrait pas ici.|Where would you be if you had not come?|Où serais-tu si tu n’étais pas venu ?|now, today|Cause passée, conséquence présente.|Past cause, present result.
 modals|intermediate|Les modaux|Modal Verbs|S + modal + base verbale|S + modal + base verb|You must respect the rules.|Tu dois respecter les règles.|You should not cheat.|Tu ne devrais pas tricher.|Can you swim?|Sais-tu nager ?|can, could, may, might, must, should|Capacité, permission, conseil, obligation. Pas de s ni de to.|Ability, permission, advice, obligation. No s, no to.
 passive|intermediate|La voix passive|Passive Voice|S + be + participe passé (+ by)|S + be + past participle (+ by)|This house was built in 1990.|Cette maison a été construite en 1990.|English is not spoken here.|On ne parle pas anglais ici.|Was the letter sent?|La lettre a-t-elle été envoyée ?|by|On met l’accent sur l’action ou son objet.|Focus on the action or its receiver.
-reported|advanced|Le discours indirect|Reported Speech|S + said (that) + temps reculé|S + said (that) + backshifted tense|He said that he was tired.|Il a dit qu’il était fatigué.|She said she did not know.|Elle a dit qu’elle ne savait pas.|He asked me where I lived.|Il m’a demandé où j’habitais.|said, told, asked|Après « said », le temps recule souvent d’un cran.|After said, the tense usually moves back.`;
-const K = 'id level titleFr titleEn formula formulaEn aff affTr neg negTr q qTr signals ruleFr ruleEn'.split(' ');
-NEW.split('\n').forEach((line) => {
-  const o = Object.fromEntries(line.split('|').map((v, i) => [K[i], v]));
-  o.audio = [o.titleEn, o.aff, o.neg, o.q].join('. ');
-  LESSONS.push(o);
-});
-
-// question|bonne réponse|fausse|fausse
-const QUIZ = {
+reported|advanced|Le discours indirect|Reported Speech|S + said (that) + temps reculé|S + said (that) + backshifted tense|He said that he was tired.|Il a dit qu’il était fatigué.|She said she did not know.|Elle a dit qu’elle ne savait pas.|He asked me where I lived.|Il m’a demandé où j’habitais.|said, told, asked|Après « said », le temps recule souvent d’un cran.|After said, the tense usually moves back.`, NEW=`nouns|Les noms et les pluriels|Au pluriel, on ajoute en général un s. Après s, ss, x, ch, sh, z et souvent o, on ajoute es. Consonne + y devient ies. Certains pluriels sont irréguliers.|book → books · box → boxes · city → cities|Two boxes are on the table.~Deux boîtes sont sur la table.;The children are playing.~Les enfants jouent.;Three men and two women.~Trois hommes et deux femmes.|Le pluriel de « child » est…;children;childs;childes
+articles|Les articles|A s’emploie devant un son consonne et an devant un son voyelle. The désigne une chose précise. Pour parler en général, on ne met souvent aucun article.|a / an / the / aucun article|I have an umbrella.~J’ai un parapluie.;The sun is hot.~Le soleil est chaud.;Water is life.~L’eau, c’est la vie.|___ hour;an;a;two
+pronouns|Pronoms et possessifs|Le pronom sujet fait l’action : I, you, he, she, it, we, they. Le pronom complément la reçoit : me, you, him, her, it, us, them. Le possessif indique à qui appartient une chose : my, your, his, her, its, our, their.|S + verbe + complément|She helps me.~Elle m’aide.;This is his bag.~C’est son sac (à lui).;This book is mine.~Ce livre est à moi.|I saw ___ yesterday.;them;they;their
+adjectives|Adjectifs et adverbes|L’adjectif se place avant le nom et ne prend pas de s. L’adverbe précise le verbe et se termine souvent par ly. Good devient well.|adjectif + nom · verbe + adverbe|They are clever pupils.~Ce sont des élèves intelligents.;She speaks slowly.~Elle parle lentement.;He plays well.~Il joue bien.|She sings ___.;beautifully;beautiful;beauty
+prepositions|Les prépositions|At indique une heure ou un point précis. On indique un jour ou une surface. In indique un mois, une année, une ville ou un intérieur.|at 8 · on Monday · in May|I wake up at six.~Je me réveille à six heures.;We meet on Friday.~Nous nous voyons vendredi.;He lives in Lomé.~Il habite à Lomé.|My birthday is ___ July.;in;on;at
+there-is|There is, there are|There is annonce une seule chose. There are en annonce plusieurs. Les deux se traduisent par « il y a ».|There is + singulier · There are + pluriel|There is a market here.~Il y a un marché ici.;There are many pupils.~Il y a beaucoup d’élèves.;Is there a problem?~Y a-t-il un problème ?|There ___ two dogs.;are;is;be
+quantifiers|Les quantifieurs|Some s’emploie surtout à la forme affirmative, any à la forme négative et dans les questions. Many accompagne un nom comptable, much un nom non comptable.|some · any · much · many · a few · a little|I have some money.~J’ai un peu d’argent.;Do you have any questions?~As-tu des questions ?;How much rice do you need?~De combien de riz as-tu besoin ?|How ___ friends do you have?;many;much;any
+used-to|Used to|Used to exprime une habitude ou une situation passée qui n’existe plus. À la forme négative et dans les questions, on écrit use to après did.|S + used to + base verbale|I used to walk to school.~J’allais à l’école à pied.;She did not use to like fish.~Avant, elle n’aimait pas le poisson.;Did you use to play here?~Jouais-tu ici avant ?|He ___ smoke, but he stopped.;used to;use to;is used
+questions|Questions et négation|Avec be, have got ou un modal, on inverse le sujet et le verbe. Avec les autres verbes, on utilise do, does ou did. La négation se forme avec not.|mot interrogatif + auxiliaire + sujet + verbe|Where do you live?~Où habites-tu ?;Why is she crying?~Pourquoi pleure-t-elle ?;I do not know.~Je ne sais pas.|___ he like music?;Does;Do;Is
+tags|Question tags|C’est la petite question à la fin d’une phrase, comme « n’est-ce pas ? ». Phrase affirmative, tag négatif. Phrase négative, tag affirmatif. On reprend l’auxiliaire.|affirmative, négatif ? · négative, affirmatif ?|You are a pupil, aren’t you?~Tu es élève, n’est-ce pas ?;He can’t swim, can he?~Il ne sait pas nager, n’est-ce pas ?;She lives here, doesn’t she?~Elle habite ici, n’est-ce pas ?|They left, ___?;didn’t they;don’t they;did they
+linking|Les mots de liaison|Ils relient les idées. And ajoute, but oppose, because donne la cause, so la conséquence. Although signifie « bien que » et however « cependant ».|and · but · because · so · although · however|I stayed because it rained.~Je suis resté parce qu’il pleuvait.;He was tired, so he slept.~Il était fatigué, donc il a dormi.;Although she is young, she is wise.~Bien qu’elle soit jeune, elle est sage.|I was ill, ___ I stayed home.;so;because;although
+relatives|Les propositions relatives|Who remplace une personne, which une chose, where un lieu et whose indique la possession. That peut remplacer who ou which dans certaines phrases.|nom + who / which / where / whose|The man who called is my uncle.~L’homme qui a appelé est mon oncle.;The book which I read is good.~Le livre que j’ai lu est bon.;This is the town where I was born.~Voici la ville où je suis né.|The girl ___ bag is red.;whose;who;which
+if-all|If clauses : tous les cas|Une phrase avec if a une condition et un résultat. Type 0, vérité générale : présent puis présent. Type 1, futur possible : présent puis will. Type 2, situation imaginaire : prétérit puis would. Type 3, regret sur le passé : past perfect puis would have et le participe passé. Cas mixte : une cause passée et un résultat présent. Unless signifie « à moins que ». On peut remplacer will par can, may ou might, et would par could ou might. Dans le style soutenu, on peut supprimer if et inverser : should, were ou had passe devant le sujet. Quand if vient en premier, on met une virgule.|0 : présent, présent · 1 : présent, will · 2 : prétérit, would · 3 : had + participe, would have + participe · mixte : had + participe, would|If you heat ice, it melts.~Si l’on chauffe la glace, elle fond.;If you work hard, you will pass.~Si tu travailles dur, tu réussiras.;If I were rich, I would build a school.~Si j’étais riche, je construirais une école.;If she had studied, she would have passed.~Si elle avait étudié, elle aurait réussi.;If I had slept, I would not be tired now.~Si j’avais dormi, je ne serais pas fatigué maintenant.;Unless you hurry, you will be late.~À moins de te dépêcher, tu seras en retard.;If you finish, you can go.~Si tu finis, tu peux partir.;Should you need help, call me.~Si tu as besoin d’aide, appelle-moi.;Were I you, I would stay.~À ta place, je resterais.;Had I known, I would have come.~Si j’avais su, je serais venu.|If I had seen him, I ___ him.;would have told;will tell;would tell
+wish|Wish et if only|Wish et if only expriment un souhait ou un regret. Pour le présent, on utilise le prétérit. Pour le passé, on utilise le past perfect. Would exprime le souhait qu’une chose change.|wish + prétérit · past perfect · would|I wish I had a bike.~J’aimerais avoir un vélo.;If only I had listened.~Si seulement j’avais écouté.;I wish it would stop raining.~J’aimerais que la pluie s’arrête.|I wish I ___ taller.;were;am;will be
+modals|Les modaux|Can et could expriment la capacité. May et might expriment une possibilité, may aussi la permission. Must exprime l’obligation et mustn’t l’interdiction. Don’t have to signifie que ce n’est pas nécessaire. Should donne un conseil. Pour le passé, on emploie par exemple should have suivi du participe passé.|modal + base verbale (sans to, sans s)|You mustn’t cheat.~Tu ne dois pas tricher.;You don’t have to come.~Tu n’es pas obligé de venir.;You should have called.~Tu aurais dû appeler.|It is forbidden : you ___ smoke here.;mustn’t;don’t have to;might
+gerund|Gérondif et infinitif|Après enjoy, finish, avoid et après une préposition, on met le verbe en ing. Après want, decide, hope et promise, on met to et la base verbale. Stop smoking signifie arrêter de fumer. Stop to smoke signifie s’arrêter pour fumer.|verbe + V-ing · verbe + to + base verbale|I enjoy reading.~J’aime lire.;She decided to leave.~Elle a décidé de partir.;He is good at drawing.~Il est bon en dessin.|They want ___ football.;to play;playing;play
+phrasal|Les phrasal verbs|Un phrasal verb associe un verbe et une particule, et son sens change souvent. Il faut l’apprendre comme un mot entier. Avec certains, le pronom se place entre les deux : turn it off.|verbe + particule|Get up early.~Lève-toi tôt.;Look after your sister.~Occupe-toi de ta sœur.;Don’t give up.~N’abandonne pas.;Turn off the light.~Éteins la lumière.;I am looking for my pen.~Je cherche mon stylo.|« Give up » veut dire…;abandonner;donner;se lever
+passive|La voix passive|Au passif, le complément devient sujet. On conjugue be au temps voulu et on ajoute le participe passé. By introduit celui qui fait l’action. Après un modal, on met be et le participe passé.|S + be + participe passé (+ by)|English is spoken here.~On parle anglais ici.;The road is being repaired.~La route est en cours de réparation.;The thief has been caught.~Le voleur a été attrapé.;The work must be done.~Le travail doit être fait.|The letter ___ yesterday.;was sent;is send;has sent
+reported|Le discours indirect|Après said, le temps recule souvent d’un cran : présent vers prétérit, prétérit vers past perfect, will vers would. Les pronoms et les repères de temps changent aussi. Une question rapportée garde l’ordre sujet puis verbe. Pour un ordre, on utilise told, puis to et le verbe.|said (that) · asked if · told + personne + to|He said he was tired.~Il a dit qu’il était fatigué.;She asked if I was ready.~Elle a demandé si j’étais prêt.;He told me to sit down.~Il m’a dit de m’asseoir.;She said she would come the next day.~Elle a dit qu’elle viendrait le lendemain.|“Where do you live?” → He asked me where I ___.;lived;do live;did I live
+compare|Comparatifs et superlatifs|Pour un adjectif court, on ajoute er than au comparatif et the est au superlatif. Pour un adjectif long, on utilise more than et the most. As… as exprime l’égalité. Good devient better et best. Bad devient worse et worst.|-er than · more … than · as … as · the -est · the most|Ama is taller than Kofi.~Ama est plus grande que Kofi.;This book is more interesting than that one.~Ce livre est plus intéressant que l’autre.;He is as strong as his father.~Il est aussi fort que son père.;She is the best pupil.~C’est la meilleure élève.|Lagos is ___ than Lomé.;bigger;more big;biggest`, MORE={"present-simple": "À la 3e personne (he, she, it), le verbe prend s. Après o, s, ss, x, ch, tch, sh et z, il prend es : goes, watches. Consonne + y devient ies : studies. Have devient has.", "present-continuous": "On forme ce temps avec be et le verbe en ing.", "past-simple": "Les verbes réguliers prennent ed, les irréguliers changent de forme. Dans les questions et les négations, on utilise did.", "present-perfect": "For indique une durée et since un point de départ.", "if-1": "Unless signifie « à moins que »."}, VERBS='be was been,begin began begun,break broke broken,bring brought brought,buy bought bought,come came come,do did done,drink drank drunk,eat ate eaten,give gave given,go went gone,have had had,know knew known,make made made,read read read,see saw seen,speak spoke spoken,take took taken,teach taught taught,write wrote written';
+const QUIZ={
 'be-have-do':'She ___ a student.|is|are|am','present-simple':'He ___ football.|plays|play|playing','present-continuous':'Look! It ___.|is raining|rains|rain',
 'present-perfect':'I ___ here since 2020.|have lived|live|am living','present-perfect-continuous':'She ___ for two hours.|has been reading|is reading|reads',
 'past-simple':'We ___ home yesterday.|went|go|gone','past-continuous':'I ___ when you called.|was sleeping|sleep|am sleeping','past-perfect':'The bus ___ before I arrived.|had left|has left|leaves',
@@ -147,85 +83,99 @@ const QUIZ = {
 'if-0':'If you heat water to 100 °C, it ___.|boils|would boil|boiled','if-1':'If it rains, I ___ at home.|will stay|would stay|stayed','if-2':'If I ___ you, I would study.|were|am|will be',
 'if-3':'If he had run, he ___ the bus.|would have caught|will catch|catches','if-mixed':'If I had eaten, I ___ hungry now.|would not be|will not be|was not',
 'modals':'You ___ wear a helmet. It is the law.|must|might|would','passive':'The cake ___ by Ama.|was made|made|was make','reported':'“I am busy.” → He said he ___ busy.|was|is being|will'};
+const L={};
+OLD.split('\n').forEach(s=>{const [id,,t,,f,,a,at,n,nt,q,qt,sig,rule]=s.split('|');
+  L[id]={t,f,sum:rule+' '+(MORE[id]||'')+' Mots repères : '+sig+'.',ex:[[a,at],[n,nt],[q,qt]],quiz:(QUIZ[id]||'').split('|')};});
+NEW.split('\n').forEach(s=>{const [id,t,sum,f,ex,quiz]=s.split('|');L[id]={t,sum,f,ex:ex.split(';').map(e=>e.split('~')),quiz:quiz.split(';')};});
+const CATS=[['bases','1. Les bases','be-have-do nouns articles pronouns adjectives prepositions there-is quantifiers'],
+['temps','2. Les temps','present-simple present-continuous present-perfect present-perfect-continuous past-simple past-continuous past-perfect past-perfect-continuous used-to future-will going-to future-continuous future-perfect verbs'],
+['phrases','3. Les phrases','questions tags linking relatives'],['if','4. If clauses et souhaits','if-all wish'],['modals','5. Les verbes','modals gerund phrasal'],['change','6. Les transformations','passive reported compare']];
+L.verbs={t:'Verbes irréguliers'};
+const ORDER=CATS.flatMap(c=>c[2].split(' '));
+const $=id=>document.getElementById(id), app=$('app');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('je_'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('je_'+k,JSON.stringify(v))}catch(e){}};
+const done=load('done',{});
+function el(tag,cls,html,parent=app){const e=document.createElement(tag);e.className=cls;e.innerHTML=html;parent.appendChild(e);return e}
+const link=(text,hash,cls='item',parent=app)=>{const b=el('button',cls,text,parent);b.onclick=()=>location.hash=hash;return b};
+const item=id=>link((done[id]?'✅ ':'')+L[id].t,id);
 
-const CATS = [
-  ['bases','🧱 Les bases','be-have-do'],
-  ['present','🟢 Temps du présent','present-simple present-continuous present-perfect present-perfect-continuous'],
-  ['past','🟠 Temps du passé','past-simple past-continuous past-perfect past-perfect-continuous'],
-  ['future','🔵 Le futur','future-will going-to future-continuous future-perfect'],
-  ['if','🔀 If clauses','if-0 if-1 if-2 if-3 if-mixed'],
-  ['more','🚀 Pour aller plus loin','modals passive reported'],
-  ['review','📚 Révisions','']
-];
-const VERBS = 'be was been,begin began begun,break broke broken,bring brought brought,buy bought bought,come came come,do did done,drink drank drunk,eat ate eaten,give gave given,go went gone,have had had,know knew known,make made made,read read read,see saw seen,speak spoke spoken,take took taken,teach taught taught,write wrote written';
-
-document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1';
-document.head.insertAdjacentHTML('beforeend', `<style>.nav-btn{display:block;width:100%;text-align:left;background:#fff;color:#111827;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;font-size:.95rem;font-weight:700;cursor:pointer}#search{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;font-size:1rem;margin-bottom:10px}.pair{display:flex;gap:8px}table{width:100%;background:#fff;border-collapse:collapse;font-size:.85rem}td{border:1px solid var(--border);padding:6px}</style>`);
-const list = document.getElementById('lessonsList');
-list.insertAdjacentHTML('beforebegin', '<input id="search" type="search" placeholder="Rechercher / Search"><div id="nav"></div>');
-const nav = document.getElementById('nav'), search = document.getElementById('search');
-const original = renderUI;
-const byId = (id) => LESSONS.find((l) => l.id === id);
-const title = (l) => (lang === 'fr' ? l.titleFr : l.titleEn);
-const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-function button(text, hash, parent = nav) {
-  const b = document.createElement('button');
-  b.className = 'nav-btn'; b.textContent = text;
-  b.onclick = () => { search.value = ''; location.hash = hash; stopAudio(); renderUI(); };
-  parent.appendChild(b);
+let parts=[],pos=0,playing=false,slow=false,run=0;
+function stop(){run++;playing=false;window.speechSynthesis?.cancel();if($('play'))$('play').textContent='▶'}
+function show(){parts.forEach((p,i)=>p[2].classList.toggle('on',playing&&i===pos));$('bar').value=pos;$('count').textContent='Phrase '+(pos+1)+' sur '+parts.length}
+function speak(){
+  if(!window.speechSynthesis){$('count').textContent='Lecture vocale indisponible sur ce navigateur.';return}
+  stop();playing=true;const me=run;$('play').textContent='⏸';show();
+  const u=new SpeechSynthesisUtterance(parts[pos][0]);
+  u.lang=parts[pos][1];u.rate=slow?0.7:0.95;
+  u.onend=()=>{if(me!==run)return;if(pos<parts.length-1){pos++;speak()}else{stop();pos=0;show()}};
+  u.onerror=()=>{if(me===run)stop()};
+  speechSynthesis.speak(u);
 }
-function addQuiz(card, id) {
-  const [question, good, ...bad] = QUIZ[id].split('|');
-  const box = document.createElement('div');
-  box.innerHTML = `<p><strong>📝 Quiz :</strong> ${question}</p>`;
-  [good, ...bad].sort(() => Math.random() - 0.5).forEach((choice) => {
-    const b = document.createElement('button');
-    b.className = 'nav-btn'; b.textContent = choice;
-    b.onclick = () => { b.textContent = choice + (choice === good ? ' ✅' : ' ❌'); };
-    box.appendChild(b);
-  });
-  card.appendChild(box);
-}
-
-renderUI = function () {
-  original();
-  const shown = LESSONS.filter((l) => currentLevel === 'all' || l.level === currentLevel);
-  const cards = [...list.children];
-  cards.forEach((c) => { c.hidden = true; });
-  nav.innerHTML = '';
-  const key = location.hash.slice(1), term = norm(search.value.trim());
-  const cat = CATS.find((c) => c[0] === key), lesson = byId(key);
-  if (term) {
-    shown.filter((l) => norm([l.titleFr, l.titleEn, l.formula, l.signals].join(' ')).includes(term))
-      .forEach((l) => button(title(l), l.id));
-    if (!nav.children.length) nav.textContent = 'Aucune leçon trouvée. Essayez un autre mot.';
-  } else if (lesson) {
-    const parent = CATS.find((c) => c[2].split(' ').includes(key));
-    button('← ' + parent[1], parent[0]);
-    const i = shown.indexOf(lesson);
-    if (i >= 0) { cards[i].hidden = false; addQuiz(cards[i], key); }
-    else nav.append('Cette leçon est dans un autre niveau : touchez « Tous ».');
-    const order = CATS.flatMap((c) => c[2].split(' ')).filter((id) => id && shown.includes(byId(id)));
-    const n = order.indexOf(key);
-    const pair = document.createElement('div'); pair.className = 'pair';
-    if (n > 0) button('← Précédent', order[n - 1], pair);
-    if (n >= 0 && n < order.length - 1) button('Suivant →', order[n + 1], pair);
-    list.querySelector('.pair')?.remove(); list.appendChild(pair);
-  } else if (key === 'review') {
-    button('← Sommaire', '');
-    nav.insertAdjacentHTML('beforeend', '<h3>Les temps</h3><table>' + LESSONS.filter((l) => /present|past|future|going/.test(l.id)).map((l) => `<tr><td>${l.titleEn}</td><td>${l.formula}</td></tr>`).join('') + '</table><h3>Verbes irréguliers</h3><table>' + VERBS.split(',').map((v) => '<tr><td>' + v.split(' ').join('</td><td>') + '</td></tr>').join('') + '</table>');
-  } else if (cat) {
-    button('← Sommaire', '');
-    cat[2].split(' ').map(byId).filter((l) => shown.includes(l)).forEach((l) => button(title(l), l.id));
-  } else {
-    CATS.forEach((c) => button(c[1], c[0]));
+function lesson(id){
+  const x=L[id], cat=CATS.find(c=>c[2].split(' ').includes(id));
+  save('last',id);
+  link('← '+cat[1].slice(3),cat[0],'btn');
+  el('h2','',x.t);
+  if(id==='verbs'){el('div','box','<table><tr><td><b>Base</b></td><td><b>Prétérit</b></td><td><b>Participe</b></td></tr>'+VERBS.split(',').map(v=>'<tr><td>'+v.split(' ').join('</td><td>')+'</td></tr>').join('')+'</table>')}
+  else{
+    parts=[];pos=0;
+    const sum=el('div','box','<b>En résumé</b><br>');
+    x.sum.split(/(?<=[.!?]) +/).filter(Boolean).forEach(s=>parts.push([s,'fr-FR',el('span','',s+' ',sum)]));
+    const player=el('div','box','<button id="play">▶</button><input id="bar" type="range" min="0" value="0" aria-label="Progression"><small id="count"></small><div class="row"><button class="btn" id="again">↺ Recommencer</button><button class="btn" id="slow">Lent</button></div>');
+    const ex=el('div','box','<b>'+x.f+'</b>');
+    x.ex.forEach(([en,fr])=>{parts.push([en,'en-US',el('div','',en,ex)]);parts.push([fr,'fr-FR',el('small','',fr,ex)])});
+    $('bar').max=parts.length-1;show();
+    $('play').onclick=()=>{if(playing){stop();show()}else speak()};
+    $('again').onclick=()=>{pos=0;speak()};
+    $('bar').oninput=e=>{pos=+e.target.value;playing?speak():show()};
+    $('slow').textContent=slow?'Vitesse normale':'Lent';
+    $('slow').onclick=e=>{slow=!slow;e.target.textContent=slow?'Vitesse normale':'Lent';if(playing)speak()};
+    const [q,good,...bad]=x.quiz;
+    if(good){const box=el('div','box','<b>Quiz :</b> '+q+'<br>');
+      [good,...bad].sort(()=>Math.random()-.5).forEach(c=>{const b=el('button','item',c,box);b.onclick=()=>{b.textContent=c+(c===good?' ✅':' ❌');if(c===good){done[id]=1;save('done',done)}}})}
   }
-  list.querySelectorAll(':scope > .pair').forEach((p) => { if (!lesson || term) p.remove(); });
-};
-search.oninput = () => { stopAudio(); renderUI(); };
-window.addEventListener('hashchange', () => { stopAudio(); renderUI(); scrollTo(0, 0); });
-renderUI();
-})();
-</script>
-</body>
-</html>
+  const n=ORDER.indexOf(id), nav=el('div','row','');
+  if(n>0)link('← Précédent',ORDER[n-1],'btn',nav);
+  if(n<ORDER.length-1)link('Suivant →',ORDER[n+1],'btn',nav);
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function render(){
+  stop();app.innerHTML='';
+  const key=location.hash.slice(1), cat=CATS.find(c=>c[0]===key);
+  $('report').href='https://wa.me/2290197262464?text='+encodeURIComponent('Erreur dans JUNIOR ENGLISH'+(L[key]?' ('+L[key].t+')':'')+' : ');
+  if(L[key])lesson(key);
+  else if(cat){link('← Sommaire','','btn');el('h2','',cat[1].slice(3));cat[2].split(' ').forEach(item)}
+  else{
+    const s=el('input','','');s.type='search';s.placeholder='Rechercher une leçon';
+    const res=el('div','','');
+    const fill=()=>{res.innerHTML='';const t=norm(s.value.trim());
+      if(t){ORDER.filter(id=>norm(L[id].t+' '+(L[id].f||'')+' '+(L[id].sum||'')).includes(t)).forEach(id=>link(L[id].t,id,'item',res));if(!res.children.length)res.textContent='Aucune leçon trouvée. Essayez un autre mot.';return}
+      const last=load('last');if(L[last])link('▶ Reprendre : '+L[last].t,last,'item',res);
+      el('p','','Quiz réussis : '+Object.keys(done).length+' sur '+(ORDER.length-1),res);
+      CATS.forEach(c=>link(c[1],c[0],'item',res))};
+    s.oninput=fill;fill();
+  }
+  scrollTo(0,0);
+}
+addEventListener('hashchange',render);
+
+let big=load('big',0), dark=load('dark',matchMedia('(prefers-color-scheme: dark)').matches);
+const look=()=>{document.documentElement.style.fontSize=[100,115,130][big]+'%';document.documentElement.classList.toggle('dark',dark)};
+$('size').onclick=()=>{big=(big+1)%3;save('big',big);look()};
+$('theme').onclick=()=>{dark=!dark;save('dark',dark);look()};
+$('about').onclick=()=>alert('JUNIOR ENGLISH\nCréateur : SAVY Kokou Emmanuel Junior\nWhatsApp : +229 01 97 26 24 64\nEmail : schoolconnect852005@gmail.com\n\nAucune inscription. Statistiques anonymes de visite (GoatCounter).');
+$('share').onclick=()=>{const url='https://juniorenglish.github.io/';if(navigator.share)navigator.share({title:'JUNIOR ENGLISH',url}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(url)};
+
+let ask=null;
+const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+addEventListener('appinstalled',()=>{$('install').hidden=true});
+$('install').onclick=()=>{if(ask){ask.prompt();ask=null;$('install').hidden=true}};
+if(!installed){
+  if(/iPhone|iPad/.test(navigator.userAgent))$('help').textContent='Pour installer sur iPhone : dans Safari, Partager puis « Sur l’écran d’accueil ».';
+  else if(/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent))$('help').textContent='Pour installer : ouvrez ce lien dans Chrome.';
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+look();render();
+</script></body></html>
