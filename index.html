@@ -41,7 +41,7 @@ header b{white-space:nowrap;font-size:.92rem}header{gap:5px;padding:10px}header 
 <div class="box">🔒 <b>Confidentialité :</b> aucun compte. Votre progression reste sur votre téléphone. Seules des statistiques anonymes de visite sont mesurées (GoatCounter).</div>
 <div class="box">💬 <b>Aide et suggestions :</b> une idée ou une erreur ? Écrivez-nous.</div>
 <a class="box" href="https://juniorenglish.github.io/">🌐 juniorenglish.github.io</a><a class="box" href="https://wa.me/2290197262464">💬 +229 01 97 26 24 64</a><a class="box" href="mailto:schoolconnect852005@gmail.com">✉️ schoolconnect852005@gmail.com</a>
-<p style="text-align:center"><small>Version 2.3 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
+<p style="text-align:center"><small>Version 2.4 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
 <form method="dialog"><button class="item" style="text-align:center">Fermer</button></form></div></dialog>
 <footer><div class="row"><button class="btn" id="install" hidden>📲 Installer l’application</button><button class="btn" id="share">Partager</button><a class="btn" id="report">Signaler une erreur</a></div><p id="help"></p>© 2026 SAVY Kokou Emmanuel Junior · Application gratuite sans publicité</footer>
 <script>
@@ -94,6 +94,16 @@ const QUIZ={
 'if-0':'If you heat water to 100 °C, it ___.|boils|would boil|boiled','if-1':'If it rains, I ___ at home.|will stay|would stay|stayed','if-2':'If I ___ you, I would study.|were|am|will be',
 'if-3':'If he had run, he ___ the bus.|would have caught|will catch|catches','if-mixed':'If I had eaten, I ___ hungry now.|would not be|will not be|was not',
 'modals':'You ___ wear a helmet. It is the law.|must|might|would','passive':'The cake ___ by Ama.|was made|made|was make','reported':'“I am busy.” → He said he ___ busy.|was|is being|will'};
+Object.assign(MORE,{
+'past-continuous':'On l’utilise souvent avec when et while. L’action longue est au past continuous, l’action courte qui l’interrompt est au past simple.',
+'present-perfect':'On l’emploie pour une expérience, un résultat visible ou une action qui continue. On ne précise pas un moment terminé comme yesterday. For indique une durée et since un point de départ.',
+'past-perfect':'C’est le passé avant le passé. L’action la plus ancienne est au past perfect, la plus récente au past simple.',
+'present-perfect-continuous':'L’action a commencé dans le passé et dure encore, ou vient juste de s’arrêter. On insiste sur la durée. For indique une durée et since un point de départ.',
+'past-perfect-continuous':'On insiste sur le temps écoulé avant une autre action passée.',
+'future-will':'On utilise will avec toutes les personnes, suivi de la base verbale. La contraction de will not est won’t.',
+'going-to':'On conjugue be, puis on ajoute going to et la base verbale.',
+'future-continuous':'On indique souvent le moment avec this time tomorrow ou at 9 am tomorrow.',
+'future-perfect':'Le repère est souvent introduit par by ou by the time.'});
 const L={};
 OLD.split('\n').forEach(s=>{const [id,,t,,f,,a,at,n,nt,q,qt,sig,rule]=s.split('|');
   L[id]={t,f,sum:rule+' '+(MORE[id]||'')+'',kw:sig,ex:[[a,at],[n,nt],[q,qt]],quiz:(QUIZ[id]||'').split('|')};});
@@ -112,16 +122,31 @@ const link=(text,hash,cls='item',parent=app)=>{const b=el('button',cls,text,pare
 const item=id=>link((done[id]?'✅ ':'')+L[id].t,id);
 
 let parts=[],pos=0,playing=false,slow=false,run=0;
-function stop(){run++;playing=false;window.speechSynthesis?.cancel();if($('play'))$('play').textContent='▶'}
+let busy=false,current=null;
+function stop(){run++;playing=false;const sy=window.speechSynthesis;if(sy){busy=sy.speaking||sy.pending;sy.cancel()}if($('play'))$('play').textContent='▶'}
+function warn(code){let m=$('toast');if(!m){m=el('div','box','',document.body);m.id='toast';m.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9;border:2px solid #dc2626'}
+  m.textContent='🔇 Le son ne sort pas ('+code+'). Montez le volume, puis installez les voix française et anglaise dans « Synthèse vocale » du téléphone. (Touchez pour fermer.)';m.hidden=false;m.onclick=()=>m.hidden=true}
+// Choisit une voix du téléphone, réessaie sans voix imposée, et signale l’échec
+function talk(text,lang,rate,onend,retry){
+  const sy=window.speechSynthesis;if(!sy){warn('navigateur non compatible');return}
+  const me=run,u=new SpeechSynthesisUtterance(text);current=u;
+  const tag=v=>v.lang.replace('_','-').toLowerCase();
+  const same=sy.getVoices().filter(v=>tag(v).startsWith(lang.slice(0,2)));
+  const voice=same.find(v=>v.localService&&tag(v)===lang.toLowerCase())||same.find(v=>v.localService)||same[0];
+  u.lang=lang;if(voice&&!retry){u.voice=voice;u.lang=voice.lang}
+  u.rate=rate;let started=false;
+  const fail=code=>{if(me!==run)return;if(!retry){stop();playing=true;if($('play'))$('play').textContent='⏸';talk(text,lang,rate,onend,true)}else{stop();warn(code)}};
+  u.onstart=()=>{started=true;if($('toast'))$('toast').hidden=true};
+  u.onend=()=>{started=true;if(me===run&&onend)onend()};
+  u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')fail(e.error||'erreur')};
+  const go=()=>{if(me!==run)return;sy.resume();sy.speak(u);setTimeout(()=>{if(me===run&&!started&&!sy.speaking)fail('aucune réponse')},4000)};
+  busy?setTimeout(go,150):go();busy=false;
+}
+window.speechSynthesis?.getVoices();
 function show(){parts.forEach((p,i)=>p[2].classList.toggle('on',playing&&i===pos));$('bar').value=pos;$('count').textContent='Phrase '+(pos+1)+' sur '+parts.length}
 function speak(){
-  if(!window.speechSynthesis){$('count').textContent='Lecture vocale indisponible sur ce navigateur.';return}
-  stop();playing=true;const me=run;$('play').textContent='⏸';show();
-  const u=new SpeechSynthesisUtterance(parts[pos][0]);
-  u.lang=parts[pos][1];u.rate=slow?0.7:0.95;
-  u.onend=()=>{if(me!==run)return;if(pos<parts.length-1){pos++;speak()}else{stop();pos=0;show()}};
-  u.onerror=()=>{if(me===run)stop()};
-  speechSynthesis.speak(u);
+  stop();playing=true;$('play').textContent='⏸';show();
+  talk(parts[pos][0],parts[pos][1],slow?0.7:0.95,()=>{if(pos<parts.length-1){pos++;speak()}else{stop();pos=0;show()}});
 }
 const FORMS={};
 `present-simple|S + V (+s/es)|S + do/does not + V|Do/Does + S + V ?
@@ -144,7 +169,7 @@ function reported(){
   el('div','box','<b>Changement des pronoms</b> (selon qui parle)'+table([['Direct','Indirect'],['I','he / she'],['we','they'],['me','him / her'],['my','his / her'],['our','their'],['you','I, he, she, they']]));
   el('div','box','<b>Changement des repères de temps et de lieu</b>'+table([['Direct','Indirect'],['now','then'],['today','that day'],['tonight','that night'],['yesterday','the day before'],['tomorrow','the next day'],['last week','the week before'],['next week','the following week'],['ago','before'],['here','there'],['this / these','that / those']]));
 }
-const say=(t,lg='en-US')=>{if(!window.speechSynthesis)return;stop();const u=new SpeechSynthesisUtterance(t);u.lang=lg;u.rate=.85;speechSynthesis.speak(u)};
+const say=(t,lg='en-US')=>{stop();talk(t,lg,.85)};
 function verbList(){
   el('p','','Touchez un verbe pour l’écouter 🔊');
   const box=el('div','box scroll',''), t=el('table','',"<tr><td><b>Base</b></td><td><b>Prétérit</b></td><td><b>Participe</b></td><td><b>Français</b></td></tr>",box);
