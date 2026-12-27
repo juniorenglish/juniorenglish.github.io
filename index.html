@@ -41,7 +41,7 @@ header b{white-space:nowrap;font-size:.92rem}header{gap:5px;padding:10px}header 
 <div class="box">🔒 <b>Confidentialité :</b> aucun compte. Votre progression reste sur votre téléphone. Seules des statistiques anonymes de visite sont mesurées (GoatCounter).</div>
 <div class="box">💬 <b>Aide et suggestions :</b> une idée ou une erreur ? Écrivez-nous.</div>
 <a class="box" href="https://juniorenglish.github.io/">🌐 juniorenglish.github.io</a><a class="box" href="https://wa.me/2290197262464">💬 +229 01 97 26 24 64</a><a class="box" href="mailto:schoolconnect852005@gmail.com">✉️ schoolconnect852005@gmail.com</a>
-<p style="text-align:center"><small>Version 2.2 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
+<p style="text-align:center"><small>Version 2.3 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
 <form method="dialog"><button class="item" style="text-align:center">Fermer</button></form></div></dialog>
 <footer><div class="row"><button class="btn" id="install" hidden>📲 Installer l’application</button><button class="btn" id="share">Partager</button><a class="btn" id="report">Signaler une erreur</a></div><p id="help"></p>© 2026 SAVY Kokou Emmanuel Junior · Application gratuite sans publicité</footer>
 <script>
@@ -100,7 +100,7 @@ OLD.split('\n').forEach(s=>{const [id,,t,,f,,a,at,n,nt,q,qt,sig,rule]=s.split('|
 NEW.split('\n').forEach(s=>{const [id,t,sum,f,ex,quiz]=s.split('|');L[id]={t,sum,f,ex:ex.split(';').map(e=>e.split('~')),quiz:quiz.split(';')};});
 const CATS=[['bases','1. Les bases','be-have-do nouns articles pronouns adjectives prepositions there-is quantifiers'],
 ['temps','2. Les temps','present-simple present-continuous present-perfect present-perfect-continuous past-simple past-continuous past-perfect past-perfect-continuous used-to future-will going-to future-continuous future-perfect verbs'],
-['phrases','3. Les phrases','questions tags linking relatives'],['if','4. If clauses et souhaits','if-all wish'],['modals','5. Les verbes','modals gerund phrasal'],['change','6. Les transformations','passive reported compare']];
+['phrases','3. Les phrases','questions tags linking relatives'],['if','4. If clauses et souhaits','if-all wish'],['modals','5. Les verbes','modals gerund phrasal'],['change','6. Les transformations','passive reported compare'],['prep','7. Préparer l’examen','ex-words ex-cognates ex-translate ex-writing ex-reading ex-subject ex-plan']];
 L.verbs={t:'Verbes irréguliers'};
 const ORDER=CATS.flatMap(c=>c[2].split(' '));
 const $=id=>document.getElementById(id), app=$('app');
@@ -144,7 +144,7 @@ function reported(){
   el('div','box','<b>Changement des pronoms</b> (selon qui parle)'+table([['Direct','Indirect'],['I','he / she'],['we','they'],['me','him / her'],['my','his / her'],['our','their'],['you','I, he, she, they']]));
   el('div','box','<b>Changement des repères de temps et de lieu</b>'+table([['Direct','Indirect'],['now','then'],['today','that day'],['tonight','that night'],['yesterday','the day before'],['tomorrow','the next day'],['last week','the week before'],['next week','the following week'],['ago','before'],['here','there'],['this / these','that / those']]));
 }
-const say=t=>{if(!window.speechSynthesis)return;stop();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)};
+const say=(t,lg='en-US')=>{if(!window.speechSynthesis)return;stop();const u=new SpeechSynthesisUtterance(t);u.lang=lg;u.rate=.85;speechSynthesis.speak(u)};
 function verbList(){
   el('p','','Touchez un verbe pour l’écouter 🔊');
   const box=el('div','box scroll',''), t=el('table','',"<tr><td><b>Base</b></td><td><b>Prétérit</b></td><td><b>Participe</b></td><td><b>Français</b></td></tr>",box);
@@ -201,12 +201,31 @@ function ask([q,good,bad,why],box,label,cb){
   [good,...bad].sort(()=>Math.random()-.5).forEach(c=>{const b=el('button','item',c,list);b.onclick=()=>{if(answered)return;answered=true;
     const ok=c===good;b.textContent=c+(ok?' ✅':' ❌');el('p','',(ok?'Bravo. ':'Bonne réponse : <b>'+good+'</b>. ')+why,list);cb(ok)}});
 }
+
+// PREP : id|titre|explication|bloc#anglais=français,…;bloc#…|question~réponse~fausses~explication;…
+const PREP={};
+`ex-words|50 mots très fréquents|Ces mots reviennent souvent dans les textes. Touchez une ligne pour écouter le mot. Apprenez-en dix par jour.|École#school=école¤teacher=enseignant¤pupil=élève¤lesson=leçon¤homework=devoirs¤exam=examen¤knowledge=connaissance¤library=bibliothèque¤subject=matière¤mark=note;Société#health=santé¤disease=maladie¤environment=environnement¤pollution=pollution¤government=gouvernement¤law=loi¤peace=paix¤war=guerre¤poverty=pauvreté¤development=développement;Vie#family=famille¤parents=parents¤child=enfant¤youth=jeunesse¤job=emploi¤money=argent¤farmer=agriculteur¤market=marché¤village=village¤town=ville;Verbes#improve=améliorer¤protect=protéger¤increase=augmenter¤reduce=diminuer¤allow=permettre¤avoid=éviter¤succeed=réussir¤fail=échouer¤believe=croire¤provide=fournir;Outils#because=parce que¤however=cependant¤although=bien que¤therefore=donc¤moreover=de plus¤instead=à la place¤unless=à moins que¤while=pendant que¤since=depuis¤enough=assez|« Améliorer » se dit…~improve~increase,provide~Increase signifie augmenter.;« Cependant » se dit…~however~because,unless~However oppose deux idées.
+ex-cognates|Mots proches et faux amis|Beaucoup de mots se ressemblent. Ces règles aident à deviner, mais elles ont des exceptions : politique donne politics ou political, pratique donne practical ou practice. Les faux amis se ressemblent mais n’ont pas le même sens.|-ique → -ic#music=musique¤fantastic=fantastique¤public=public;-té → -ty#university=université¤society=société¤quality=qualité;-eux → -ous#dangerous=dangereux¤famous=célèbre (fameux)¤serious=sérieux;-ment → -ly#exactly=exactement¤rapidly=rapidement¤finally=finalement;-ie → -y#biology=biologie¤energy=énergie¤economy=économie;Faux amis#library=bibliothèque (pas librairie)¤actually=en réalité (pas actuellement)¤to attend=assister à (pas attendre)¤to pass an exam=réussir un examen¤sensible=raisonnable¤journey=voyage (pas journée)¤eventually=finalement (pas éventuellement)|« Dangereux » se dit…~dangerous~dangerful,dangerly~-eux devient souvent -ous.;« Actually » veut dire…~en réalité~actuellement,activement~Actuellement se dit currently.
+ex-translate|Traduire sans mot à mot|Ne traduisez pas mot par mot. Cherchez le sens de la phrase, puis la tournure anglaise. L’âge, la faim et la peur se disent avec be, pas avec have.|Les pièges#I am fifteen.=J’ai quinze ans.¤I am hungry.=J’ai faim.¤She is afraid.=Elle a peur.¤I agree.=Je suis d’accord.¤It depends on you.=Cela dépend de toi.¤I have been here for two days.=Je suis ici depuis deux jours.¤He explained it to me.=Il me l’a expliqué.¤We are looking forward to seeing you.=Nous avons hâte de vous voir.|« J’ai soif » se dit…~I am thirsty.~I have thirsty.,I have thirst.~On utilise be.;« Je suis d’accord » se dit…~I agree.~I am agree.,I am agreed.~Agree est un verbe.
+ex-writing|Phrases pour la rédaction|Une rédaction a trois parties : introduction, développement et conclusion. Apprenez quelques phrases et adaptez-les au sujet.|Introduction#Nowadays, …=De nos jours¤This topic is very important.=Ce sujet est très important.¤First of all, …=Tout d’abord;Opinion#In my opinion, …=À mon avis¤I strongly believe that …=Je suis convaincu que¤On the one hand, …=D’un côté¤On the other hand, …=D’un autre côté;Conclusion#To conclude, …=Pour conclure¤For all these reasons, …=Pour toutes ces raisons;Lettre amicale#Dear Kofi,=Cher Kofi¤I hope you are well.=J’espère que tu vas bien.¤Best wishes,=Amitiés|Pour conclure, on écrit…~To conclude,~At first,By the way~To conclude annonce la fin.
+ex-reading|Questions de compréhension|Lisez d’abord les questions. Soulignez le mot clé, puis cherchez ce mot ou un synonyme dans le texte. Répondez par une phrase complète, avec le même temps que la question.|Mots interrogatifs#Who?=Qui ?¤What?=Quoi ?¤Where?=Où ?¤When?=Quand ?¤Why?=Pourquoi ?¤How?=Comment ?¤How long?=Combien de temps ?|À « Why…? », la réponse commence souvent par…~Because~Yes,In~Why demande la cause.
+ex-subject|Sujet corrigé pas à pas|Lisez le texte, puis suivez la méthode : mot clé, phrase du texte, réponse complète.|Texte#Ama lives in a small village.=Ama vit dans un petit village.¤Every morning, she walks five kilometres to school.=Chaque matin, elle marche cinq kilomètres jusqu’à l’école.¤She wants to become a nurse because her village has no clinic.=Elle veut devenir infirmière car son village n’a pas de dispensaire.;Corrigé#Where does Ama live? Key word: live. She lives in a small village.=Où ? On reprend le présent avec she lives.¤How does she go to school? Key word: go. She walks to school.=Comment ? Walks répond à how.¤Why does she want to be a nurse? Because her village has no clinic.=Pourquoi ? La cause suit because.|How far does Ama walk?~Five kilometres.~Five hours.,Five days.~How far demande la distance.
+ex-plan|Plan de révision : 7 jours|Travaillez une à deux heures par jour et dormez bien la veille de l’examen. Terminez chaque séance par des exercices.|Programme#Day 1: Basics=Jour 1 : les bases et 10 mots¤Day 2: Present and past=Jour 2 : présent et passé¤Day 3: Future and questions=Jour 3 : futur et questions¤Day 4: If clauses and modals=Jour 4 : if clauses et modaux¤Day 5: Passive and reported speech=Jour 5 : passif et discours indirect¤Day 6: Reading and writing=Jour 6 : compréhension et rédaction¤Day 7: General quiz and rest=Jour 7 : quiz sur 20 puis repos|`.split('\n').forEach(l=>{const [id,t,intro,blocks,qs]=l.split('|');PREP[id]={blocks,qs};L[id]={t,sum:intro};});
+function prep(id){
+  const p=PREP[id], box=el('div','box',L[id].sum+'<br>');
+  el('button','btn','🔊 Écouter l’explication',box).onclick=()=>say(L[id].sum,'fr-FR');
+  p.blocks.split(/;(?=[^;=]+#)/).forEach(block=>{const [name,rows]=block.split('#'),b=el('div','box','<b>'+name+'</b>');
+    rows.split('¤').forEach(r=>{const [en,fr]=r.split('=');el('div','',en+' 🔊<br><small>'+fr+'</small>',b).onclick=()=>say(en)})});
+  if(p.qs){const b=el('div','box','<b>Exercices</b>'),qs=p.qs.split(';');let good=0;
+    qs.forEach((q,k)=>{const [a,g,w,why]=q.split('~');ask([a,g,w.split(/,(?! )/),why],b,(k+1)+'.',ok=>{if(ok&&++good===qs.length){done[id]=1;save('done',done)}})})}
+}
 function lesson(id){
   const x=L[id], cat=CATS.find(c=>c[2].split(' ').includes(id));
   save('last',id);
   link('← '+cat[1].slice(3),cat[0],'btn');
   el('h2','',x.t);
-  if(id==='verbs')verbList();
+  if(PREP[id])prep(id);
+  else if(id==='verbs')verbList();
   else{
     parts=[];pos=0;
     const sum=el('div','box','<b>En résumé</b><br>');
@@ -247,7 +266,7 @@ function render(){
     const fill=()=>{res.innerHTML='';const t=norm(s.value.trim());
       if(t){ORDER.filter(id=>norm(L[id].t+' '+(L[id].f||'')+' '+(L[id].sum||'')).includes(t)).forEach(id=>link(L[id].t,id,'item',res));if(!res.children.length)res.textContent='Aucune leçon trouvée. Essayez un autre mot.';return}
       const last=load('last');if(L[last])link('▶ Reprendre : '+L[last].t,last,'item',res);
-      el('p','','Leçons réussies : '+Object.keys(done).length+' sur '+(ORDER.length-1),res);
+      el('p','','Leçons réussies : '+Object.keys(done).length+' sur '+(ORDER.length-2),res);
       CATS.forEach(c=>link(c[1],c[0],'item',res));link('🎓 Quiz général sur 20','exam','item',res)};
     s.oninput=fill;fill();
   }
