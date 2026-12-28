@@ -1,7 +1,7 @@
 {
   "name": "JUNIOR ENGLISH",
   "short_name": "JUNIOR ENGLISH",
-  "description": "Résumés de cours sur la formation des temps en anglais avec lecture à voix haute (FR/EN). Gratuit, rapide et hors-ligne.",
+  "description": "Application gratuite pour apprendre l’anglais en français : grammaire, temps, if clauses, vocabulaire, audio, quiz et préparation aux examens. Par SAVY Kokou Emmanuel Junior.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f4f6fb",

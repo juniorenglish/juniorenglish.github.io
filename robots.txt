@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://juniorenglish.github.io/sitemap.xml
