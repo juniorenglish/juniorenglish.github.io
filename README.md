@@ -7,6 +7,7 @@ Application gratuite et sans publicité pour aider les élèves et les candidats
 ## Au programme
 
 - Les temps, les *if clauses*, les modaux, la voix passive et le discours indirect
+- Verbes irréguliers, vocabulaire et préparation aux examens
 - Lecture audio, quiz et recherche
 - Fonctionne hors ligne après la première ouverture
 
