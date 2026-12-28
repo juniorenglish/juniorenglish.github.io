@@ -41,7 +41,7 @@ header b{white-space:nowrap;font-size:.92rem}header{gap:5px;padding:10px}header 
 <div class="box">🔒 <b>Confidentialité :</b> aucun compte. Votre progression reste sur votre téléphone. Seules des statistiques anonymes de visite sont mesurées (GoatCounter).</div>
 <div class="box">💬 <b>Aide et suggestions :</b> une idée ou une erreur ? Écrivez-nous.</div>
 <a class="box" href="https://juniorenglish.github.io/">🌐 juniorenglish.github.io</a><a class="box" href="https://wa.me/2290197262464">💬 +229 01 97 26 24 64</a><a class="box" href="mailto:schoolconnect852005@gmail.com">✉️ schoolconnect852005@gmail.com</a>
-<p style="text-align:center"><small>Version 2.4 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
+<p style="text-align:center"><small>Version 2.5 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
 <form method="dialog"><button class="item" style="text-align:center">Fermer</button></form></div></dialog>
 <footer><div class="row"><button class="btn" id="install" hidden>📲 Installer l’application</button><button class="btn" id="share">Partager</button><a class="btn" id="report">Signaler une erreur</a></div><p id="help"></p>© 2026 SAVY Kokou Emmanuel Junior · Application gratuite sans publicité</footer>
 <script>
@@ -244,6 +244,23 @@ function prep(id){
   if(p.qs){const b=el('div','box','<b>Exercices</b>'),qs=p.qs.split(';');let good=0;
     qs.forEach((q,k)=>{const [a,g,w,why]=q.split('~');ask([a,g,w.split(/,(?! )/),why],b,(k+1)+'.',ok=>{if(ok&&++good===qs.length){done[id]=1;save('done',done)}})})}
 }
+
+// id|résumé court|cas~cas~cas
+const CASES={};
+`present-simple|Vérités générales, habitudes et routines. À la 3e personne (he, she, it), le verbe change.|Cas général : + s (she speaks)~Verbe en o, s, ss, x, ch, tch, sh, z : + es (he goes, she watches)~Consonne + y : ies (he studies)~Voyelle + y : + s (she plays)~Have devient has (he has)
+nouns|Le pluriel se forme de plusieurs façons.|Cas général : + s (book, books)~Après s, ss, x, ch, sh, z et souvent o : + es (box, boxes)~Consonne + y : ies (city, cities)~Irréguliers : man, men ; woman, women ; child, children
+articles|L’article se choisit selon le son et le sens.|A : devant un son consonne (a book)~An : devant un son voyelle (an hour)~The : une chose précise ou unique (the sun)~Aucun article : idée générale (Water is life)
+prepositions|At, on et in indiquent le temps et le lieu.|At : heure ou point précis (at six, at the door)~On : jour, date ou surface (on Monday, on the table)~In : mois, année, ville ou intérieur (in May, in Lomé)
+pronouns|Le pronom change selon son rôle : sujet, complément, possessif.|I, me, my (moi, mon)~You, you, your (toi, vous)~He, him, his (lui, son)~She, her, her (elle, son)~It, it, its (pour une chose ou un animal)~We, us, our (nous, notre)~They, them, their (eux, leur)
+quantifiers|Le quantifieur dépend de la phrase et du nom.|Some : phrase affirmative (some money)~Any : négation et question (any questions?)~Many : nom comptable (many books)~Much : nom non comptable (much water)~A few : quelques, nom comptable (a few friends)~A little : un peu, nom non comptable (a little rice)
+modals|Après un modal : base verbale, sans s ni to.|Capacité : can, could (I can swim)~Permission : may, can (May I come in?)~Possibilité : may, might (It might rain)~Obligation : must (You must listen)~Interdiction : mustn’t (You mustn’t cheat)~Pas nécessaire : don’t have to (You don’t have to come)~Conseil : should (You should rest)~Regret ou reproche : should have + participe (You should have called)
+tags|Le tag reprend l’auxiliaire.|Phrase affirmative : tag négatif (You are ready, aren’t you?)~Phrase négative : tag affirmatif (He can’t swim, can he?)~Sans auxiliaire au présent : do, does (She lives here, doesn’t she?)~Sans auxiliaire au passé : did (They left, didn’t they?)
+linking|Les mots de liaison relient les idées.|Ajouter : and~Opposer : but, however~Donner la cause : because~Donner la conséquence : so~Faire une concession : although (bien que)
+relatives|Le mot relatif dépend de ce qu’il remplace.|Who : une personne (the man who called)~Which : une chose (the book which I read)~Where : un lieu (the town where I was born)~Whose : la possession (the girl whose bag is red)~That : peut remplacer who ou which dans certaines phrases
+compare|La forme dépend de la longueur de l’adjectif.|Adjectif court : -er than, the -est (tall, taller, the tallest)~Adjectif long : more … than, the most … (more interesting)~Égalité : as … as (as strong as)~Irréguliers : good, better, the best ; bad, worse, the worst
+gerund|La forme du second verbe dépend du premier.|Enjoy, finish, avoid : + verbe en ing (I enjoy reading)~Après une préposition : + verbe en ing (good at drawing)~Want, decide, hope, promise : + to + base verbale (I want to play)~Stop smoking : arrêter de fumer~Stop to smoke : s’arrêter pour fumer
+if-all|Une phrase avec if a une condition et un résultat. Quand if vient en premier, on met une virgule.|Type 0, vérité générale : if + présent, présent~Type 1, futur possible : if + présent, will + base verbale~Type 2, situation imaginaire : if + prétérit, would + base verbale~Type 3, regret sur le passé : if + past perfect, would have + participe passé~Cas mixte : if + past perfect, would + base verbale~Unless : à moins que~Variantes : can, may, might à la place de will ; could, might à la place de would~Inversion sans if : should, were ou had passe devant le sujet
+reported|Après said, le temps recule souvent d’un cran. Les pronoms et les repères changent aussi.|Phrase rapportée : said (that) (He said he was tired)~Question oui ou non : asked if (She asked if I was ready)~Question avec mot interrogatif : sujet puis verbe (He asked where I lived)~Ordre : told + personne + to (He told me to sit down)`.split('\n').filter(Boolean).forEach(l=>{const [id,intro,c]=l.split('|');CASES[id]=c.split('~');L[id].sum=intro});
 function lesson(id){
   const x=L[id], cat=CATS.find(c=>c[2].split(' ').includes(id));
   save('last',id);
@@ -255,10 +272,12 @@ function lesson(id){
     parts=[];pos=0;
     const sum=el('div','box','<b>En résumé</b><br>');
     x.sum.split(/(?<=[.!?]) +/).filter(Boolean).forEach(s=>parts.push([s,'fr-FR',el('span','',s+' ',sum)]));
+    if(CASES[id]){const box=el('div','box','<b>À retenir</b>'), list=el('ol','','',box);list.style.paddingLeft='20px';
+      CASES[id].forEach(c=>parts.push([c,'fr-FR',el('li','',c,list)]))}
     const player=el('div','box','<button id="play">▶</button><input id="bar" type="range" min="0" value="0" aria-label="Progression"><small id="count"></small><div class="row"><button class="btn" id="again">↺ Recommencer</button><button class="btn" id="slow">Lent</button></div>');
     const add=(en,fr,box)=>{parts.push([en,'en-US',el('div','',en,box)]);parts.push([fr,'fr-FR',el('small','',fr,box)])};
     if(FORMS[id])x.ex.forEach(([en,fr],k)=>add(en,fr,el('div','box','<b>'+KINDS[k][0]+'</b><br>'+FORMS[id][k]+'<br><small>'+KINDS[k][1]+'</small>')));
-    else{const ex=el('div','box','<b>'+x.f+'</b>');x.ex.forEach(([en,fr])=>add(en,fr,ex))}
+    else{const ex=el('div','box','<b>'+(CASES[id]?'Exemples':x.f)+'</b>');x.ex.forEach(([en,fr])=>add(en,fr,ex))}
     if(x.kw)el('div','box','<b>Key words :</b> '+x.kw);
     if(id==='reported')reported();
     $('bar').max=parts.length-1;show();
