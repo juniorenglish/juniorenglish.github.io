@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JUNIOR ENGLISH — Résumés des temps en anglais & lecture audio</title>
-<meta name="description" content="JUNIOR ENGLISH est une application éducative gratuite, rapide et sans publicité pour maîtriser la formation des temps en anglais (FR/EN) avec lecture à voix haute, même hors-ligne.">
+<title>JUNIOR ENGLISH — Apprendre l’anglais | SAVY Kokou Emmanuel Junior</title>
+<meta name="description" content="Application gratuite pour apprendre l’anglais en français : grammaire, temps, if clauses, vocabulaire, audio, quiz et préparation aux examens. Par SAVY Kokou Emmanuel Junior.">
 <meta name="keywords" content="JUNIOR ENGLISH, temps en anglais, grammaire anglaise, if clauses, voix passive, lecture vocale anglais, SAVY Kokou Emmanuel Junior">
 <meta name="author" content="SAVY Kokou Emmanuel Junior">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="canonical" href="https://juniorenglish.github.io/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta property="og:title" content="JUNIOR ENGLISH — Formation des temps en anglais & audio">
-<meta property="og:description" content="Résumés clairs sur les temps en anglais (FR/EN) avec lecture à voix haute intégrée. Gratuit et hors-ligne.">
+<meta property="og:title" content="JUNIOR ENGLISH — Apprendre l’anglais | SAVY Kokou Emmanuel Junior">
+<meta property="og:description" content="Application gratuite pour apprendre l’anglais en français : grammaire, temps, if clauses, vocabulaire, audio, quiz et préparation aux examens. Par SAVY Kokou Emmanuel Junior.">
 <meta property="og:url" content="https://juniorenglish.github.io/">
+<meta property="og:image" content="https://juniorenglish.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JUNIOR ENGLISH","url":"https://juniorenglish.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"XOF"},"author":{"@type":"Person","name":"SAVY Kokou Emmanuel Junior","email":"schoolconnect852005@gmail.com"}}</script>
 <script data-goatcounter="https://juniorenglish.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -41,8 +45,8 @@ header b{white-space:nowrap;font-size:.92rem}header{gap:5px;padding:10px}header 
 <div class="box">🔒 <b>Confidentialité :</b> aucun compte. Votre progression reste sur votre téléphone. Seules des statistiques anonymes de visite sont mesurées (GoatCounter).</div>
 <div class="box">💬 <b>Aide et suggestions :</b> une idée ou une erreur ? Écrivez-nous.</div>
 <a class="box" href="https://juniorenglish.github.io/">🌐 juniorenglish.github.io</a><a class="box" href="https://wa.me/2290197262464">💬 +229 01 97 26 24 64</a><a class="box" href="mailto:schoolconnect852005@gmail.com">✉️ schoolconnect852005@gmail.com</a>
-<p style="text-align:center"><small>Version 2.5 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
-<form method="dialog"><button class="item" style="text-align:center">Fermer</button></form></div></dialog>
+<p style="text-align:center"><small>Version 2.6 · 100 % gratuite et sans publicité<br>© 2026 SAVY Kokou Emmanuel Junior</small></p>
+<button class="item" id="reset" style="text-align:center">🔄 Remettre ma progression à zéro</button><form method="dialog"><button class="item" style="text-align:center">Fermer</button></form></div></dialog>
 <footer><div class="row"><button class="btn" id="install" hidden>📲 Installer l’application</button><button class="btn" id="share">Partager</button><a class="btn" id="report">Signaler une erreur</a></div><p id="help"></p>© 2026 SAVY Kokou Emmanuel Junior · Application gratuite sans publicité</footer>
 <script>
 const OLD=`present-simple|beginner|Present Simple (Présent simple)|Present Simple|S + V (+s/es à la 3e pers. du singulier)|S + V (+s/es for he/she/it)|I speak English. / She speaks English.|Je parle anglais. / Elle parle anglais.|He does not (doesn’t) play football.|Il ne joue pas au football.|Do you understand this lesson?|Comprends-tu cette leçon ?|always, usually, often, sometimes, never, every day|Vérités générales, habitudes et routines.|General truths, habits and daily routines.
@@ -127,7 +131,24 @@ function stop(){run++;playing=false;const sy=window.speechSynthesis;if(sy){busy=
 function warn(code){let m=$('toast');if(!m){m=el('div','box','',document.body);m.id='toast';m.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:9;border:2px solid #dc2626'}
   m.textContent='🔇 Le son ne sort pas ('+code+'). Montez le volume, puis installez les voix française et anglaise dans « Synthèse vocale » du téléphone. (Touchez pour fermer.)';m.hidden=false;m.onclick=()=>m.hidden=true}
 // Choisit une voix du téléphone, réessaie sans voix imposée, et signale l’échec
-function talk(text,lang,rate,onend,retry){
+let english=null;
+function split(text){
+  if(!english){const skip=new Set('a on me as son the or but plus pour sent four pain car place long public village parents exam habit'.split(' '));
+    const src=Object.values(L).flatMap(l=>(l.ex||[]).map(e=>e[0])).join(' ')+' he she it has have be is are was were had will would should could can may might must unless said asked told that who which where whose if wish only used to enjoy finish avoid want decide hope promise stop smoking smoke and because so although however some any many much few little at in an do does did ing ies es than most good better best bad worse worst';
+    english=new Set((src.toLowerCase().match(/[a-z’']+/g)||[]).filter(w=>!skip.has(w)))}
+  const out=[];
+  (text.match(/[^\s()]+[\s()]*|[()\s]+/g)||[text]).forEach(t=>{const w=t.toLowerCase().replace(/[^a-zà-ÿ’']/g,'');
+    const lg=!w&&out.length?out[out.length-1][1]:english.has(w)?'en-US':'fr-FR';
+    if(out.length&&out[out.length-1][1]===lg)out[out.length-1][0]+=t;else out.push([t,lg])});
+  return out.filter(p=>/[a-zà-ÿ0-9]/i.test(p[0]));
+}
+function talk(text,lang,rate,onend){
+  if(lang!=='fr-FR')return one(text,lang,rate,onend);
+  const list=split(text),me=run;let k=0;
+  const next=()=>{if(!playing&&k&&me!==run)return;const p=list[k++];if(!p){onend&&onend();return}one(p[0],p[1],rate,next)};
+  next();
+}
+function one(text,lang,rate,onend,retry){
   const sy=window.speechSynthesis;if(!sy){warn('navigateur non compatible');return}
   const me=run,u=new SpeechSynthesisUtterance(text);current=u;
   const tag=v=>v.lang.replace('_','-').toLowerCase();
@@ -135,7 +156,7 @@ function talk(text,lang,rate,onend,retry){
   const voice=same.find(v=>v.localService&&tag(v)===lang.toLowerCase())||same.find(v=>v.localService)||same[0];
   u.lang=lang;if(voice&&!retry){u.voice=voice;u.lang=voice.lang}
   u.rate=rate;let started=false;
-  const fail=code=>{if(me!==run)return;if(!retry){stop();playing=true;if($('play'))$('play').textContent='⏸';talk(text,lang,rate,onend,true)}else{stop();warn(code)}};
+  const fail=code=>{if(me!==run)return;if(!retry){stop();playing=true;if($('play'))$('play').textContent='⏸';one(text,lang,rate,onend,true)}else{stop();warn(code)}};
   u.onstart=()=>{started=true;if($('toast'))$('toast').hidden=true};
   u.onend=()=>{started=true;if(me===run&&onend)onend()};
   u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')fail(e.error||'erreur')};
@@ -308,7 +329,7 @@ function render(){
     const s=el('input','','');s.type='search';s.placeholder='Rechercher une leçon';
     const res=el('div','','');
     const fill=()=>{res.innerHTML='';const t=norm(s.value.trim());
-      if(t){ORDER.filter(id=>norm(L[id].t+' '+(L[id].f||'')+' '+(L[id].sum||'')).includes(t)).forEach(id=>link(L[id].t,id,'item',res));if(!res.children.length)res.textContent='Aucune leçon trouvée. Essayez un autre mot.';return}
+      if(t){ORDER.filter(id=>norm([L[id].t,L[id].f,L[id].sum,(L[id].ex||[]).join(' '),(CASES[id]||[]).join(' '),PREP[id]&&PREP[id].blocks,id==='verbs'&&VERBS].join(' ')).includes(t)).forEach(id=>link(L[id].t,id,'item',res));if(!res.children.length)res.textContent='Aucune leçon trouvée. Essayez un autre mot.';return}
       const last=load('last');if(L[last])link('▶ Reprendre : '+L[last].t,last,'item',res);
       el('p','','Leçons réussies : '+Object.keys(done).length+' sur '+(ORDER.length-2),res);
       CATS.forEach(c=>link(c[1],c[0],'item',res));link('🎓 Quiz général sur 20','exam','item',res)};
@@ -323,7 +344,8 @@ const look=()=>{document.documentElement.style.fontSize=[100,115,130][big]+'%';d
 $('size').onclick=()=>{big=(big+1)%3;save('big',big);look()};
 $('theme').onclick=()=>{dark=!dark;save('dark',dark);look()};
 $('about').onclick=()=>$('modal').showModal();
-$('share').onclick=()=>{const url='https://juniorenglish.github.io/';if(navigator.share)navigator.share({title:'JUNIOR ENGLISH',url}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(url)};
+$('reset').onclick=()=>{if(confirm('Effacer les leçons réussies et la meilleure note sur ce téléphone ?')){['done','best','last'].forEach(k=>{try{localStorage.removeItem('je_'+k)}catch(e){}});location.href='/'}};
+$('share').onclick=()=>{const url='https://juniorenglish.github.io/';if(navigator.share)navigator.share({title:'JUNIOR ENGLISH',text:'📘 Apprends l’anglais facilement avec JUNIOR ENGLISH (gratuit) :',url}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent('📘 Apprends l’anglais avec JUNIOR ENGLISH : '+url)};
 
 let deferred=null;
 const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -334,6 +356,7 @@ if(!installed){
   if(/iPhone|iPad/.test(navigator.userAgent))$('help').textContent='Pour installer sur iPhone : dans Safari, Partager puis « Sur l’écran d’accueil ».';
   else if(/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent))$('help').textContent='Pour installer : ouvrez ce lien dans Chrome.';
 }
+if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{const b=el('button','item','🆕 Nouvelle version : touchez pour actualiser',document.body);b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;width:auto;z-index:9';b.onclick=()=>location.reload()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 look();render();
 </script></body></html>
